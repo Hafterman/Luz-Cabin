@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz Cabin · בקתה בכליל</title>
+<meta name="description" content="בקתת עץ פרטית בכליל שבגליל המערבי, מתאימה במיוחד לזוגות. שכשוכית בחוץ, קמין, סרט במיטה, וחצר פרטית מוקפת טבע.">
+<meta property="og:title" content="Luz Cabin · בקתה בכליל">
+<meta property="og:description" content="בקתת עץ פרטית בגליל המערבי. שקט, טבע ושכשוכית תחת עץ זית.">
+<meta property="og:image" content="images/hero-tub-olive.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel: להדביק כאן את הקוד מ-Events Manager כדי למדוד הגעות מהמודעות -->
+
+<style>
+  :root{
+    --cream:#f7f1e7; --paper:#fffaf2; --wood:#7a5634; --wood-dark:#4a3321;
+    --olive:#6d7a4c; --olive-soft:#e4e7d6; --ink:#2e2418; --muted:#7b6c5b;
+    --busy:#e9e2d6; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Heebo",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-weight:300}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Frank Ruhl Libre",serif;font-weight:700;line-height:1.2}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  .eyebrow{font-size:.85rem;letter-spacing:.18em;color:var(--olive);font-weight:500;margin-bottom:10px}
+  h2{font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--wood-dark);margin-bottom:18px}
+  p.lead{font-size:1.12rem;color:var(--muted);max-width:620px}
+
+  /* Hero */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,10,.78) 0%,rgba(30,20,10,.15) 55%,rgba(30,20,10,.05) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:64px;width:100%}
+  .brand{position:absolute;top:22px;right:22px;z-index:2;font-family:"Frank Ruhl Libre",serif;font-size:1.25rem;letter-spacing:.2em;color:#fff}
+  .hero h1{font-size:clamp(2.4rem,7vw,4.4rem);margin-bottom:14px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .hero p{font-size:1.15rem;max-width:520px;opacity:.95;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--wood-dark);text-decoration:none;font-weight:500;padding:14px 26px;border-radius:999px;border:0;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .btn.dark{background:var(--wood-dark);color:var(--paper)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Intro + features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+  .feature{background:var(--paper);border-radius:var(--radius);padding:24px 22px;box-shadow:0 1px 0 rgba(74,51,33,.06)}
+  .feature .ic{font-size:1.6rem;margin-bottom:8px}
+  .feature h3{font-size:1.2rem;color:var(--wood-dark);margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:.98rem}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px}
+  .gallery figure{overflow:hidden;border-radius:14px;cursor:zoom-in;background:#ddd}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .g1{grid-column:span 3;grid-row:span 2}.g2{grid-column:span 3}.g3{grid-column:span 3}
+  .g4,.g5,.g6{grid-column:span 2;aspect-ratio:3/4}
+  .g7{grid-column:span 3;aspect-ratio:4/5}.g8{grid-column:span 3;aspect-ratio:4/5}
+  .g2,.g3{aspect-ratio:4/3}
+  @media (max-width:700px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .g1{grid-column:span 2;grid-row:auto;aspect-ratio:4/5}
+    .g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 1;aspect-ratio:3/4}
+    .g8{grid-column:span 2;aspect-ratio:4/3}
+  }
+  .lightbox{position:fixed;inset:0;background:rgba(20,14,8,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:90vh;border-radius:10px}
+
+  .video-box{margin-top:26px;border-radius:var(--radius);overflow:hidden;max-width:420px;margin-inline:auto;aspect-ratio:9/16;background:#000}
+  .video-box video{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* Privacy band */
+  .band{background:var(--olive);color:#fff}
+  .band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .band h2{color:#fff}
+  .band p{opacity:.92;font-size:1.08rem}
+  .band img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+  @media (max-width:760px){.band .wrap{grid-template-columns:1fr}}
+  .klil{background:#f1ede4}
+  .klil .wrap>div{max-width:680px}
+  .klil p{font-size:1.08rem;margin-top:12px}
+
+  /* Prices */
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+  .price{background:var(--paper);border-radius:var(--radius);padding:24px;text-align:center}
+  .price.hl{background:var(--wood-dark);color:var(--paper)}
+  .price .k{font-size:.95rem;color:var(--muted)}
+  .price.hl .k{color:#e8d9c4}
+  .price .v{font-family:"Frank Ruhl Libre",serif;font-size:2.1rem;font-weight:700;margin:4px 0}
+  .price .s{font-size:.88rem;opacity:.8}
+  .note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+  /* Calendar */
+  .cal-card{background:var(--paper);border-radius:var(--radius);padding:24px;margin-top:28px;box-shadow:0 1px 0 rgba(74,51,33,.06)}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .cal-head h3{font-size:1.35rem;color:var(--wood-dark)}
+  .cal-nav{display:flex;gap:8px}
+  .cal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid #e3d8c7;background:#fff;font-size:1.1rem;cursor:pointer;color:var(--wood-dark)}
+  .cal-nav button:disabled{opacity:.35;cursor:default}
+  .months{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:760px){.months{grid-template-columns:1fr}.months .m:nth-child(2){display:none}}
+  .m h4{font-weight:500;text-align:center;margin-bottom:10px;color:var(--wood)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .dow{font-size:.8rem;color:var(--muted);padding:4px 0}
+  .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:.95rem;border:0;background:transparent;font-family:inherit;color:var(--ink)}
+  .day.free{background:var(--olive-soft);cursor:pointer;font-weight:500}
+  .day.free:hover{background:#d3d9bd}
+  .day.busy{background:var(--busy);color:#b3a691;text-decoration:line-through}
+  .day.past{color:#cbbfae}
+  .day.free.sel,.day.free.sel:hover{background:var(--olive);color:#fff}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.88rem;color:var(--muted)}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:6px;vertical-align:-1px}
+  .lg-free::before{background:var(--olive-soft)}.lg-busy::before{background:var(--busy)}.lg-sel::before{background:var(--olive)}
+  .summary{margin-top:20px;padding:18px;border-radius:14px;background:var(--cream);display:none}
+  .summary.show{display:block}
+  .summary .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .summary strong{font-size:1.1rem}
+  .cal-status{font-size:.9rem;color:var(--muted);margin-top:10px}
+
+  /* Extras / FAQ */
+  .faq details{background:var(--paper);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:500;color:var(--wood-dark);list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:left;color:var(--olive);font-size:1.2rem}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);margin-top:8px}
+
+  /* Footer CTA */
+  .cta{background:var(--wood-dark);color:var(--paper);text-align:center}
+  .cta h2{color:var(--paper)}
+  .cta p{opacity:.85;margin-bottom:24px}
+  .cta .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{text-align:center;padding:26px;font-size:.85rem;color:var(--muted)}
+
+  .float-cta{position:fixed;bottom:16px;left:16px;right:16px;z-index:40;display:none;transition:opacity .25s}
+  .float-cta.hide{opacity:0;pointer-events:none}
+  @media (max-width:700px){.float-cta{display:flex;justify-content:center}.float-cta .btn{box-shadow:0 10px 30px rgba(0,0,0,.25);width:100%;justify-content:center}}
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="images/hero-tub-olive.jpg" alt="הבקתה עם השכשוכית מתחת לעץ הזית">
+  <div class="brand">LUZ CABIN</div>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#e8e2c8">כליל · הגליל המערבי</div>
+    <h1>בקתה קטנה,<br>באמצע הטבע</h1>
+    <p>שכשוכית תחת עץ זית, ערבים בחצר, סרט במיטה, ושקט אמיתי שרק טבע יכול לתת.</p>
+    <div class="actions">
+      <a class="btn" href="#availability">בדיקת תאריכים פנויים</a>
+      <a class="btn ghost" href="#gallery">לראות את הבקתה</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">הבקתה</div>
+    <h2>כל מה שצריך, ושום דבר מיותר</h2>
+    <p class="lead">בקתת עץ אינטימית בכליל, שנבנתה בעבודת יד. היא מתאימה במיוחד לזוגות, ונעימה גם למשפחה קטנה או לכמה חברים שמחפשים פרטיות, זמן ביחד ושקט. בקיץ טובלים בשכשוכית ונשארים בחצר עד מאוחר, ובחורף ממלאים אותה במים חמים ומדליקים את הקמין.</p>
+    <div class="features">
+      <div class="feature"><div class="ic">🛁</div><h3>שכשוכית בחוץ</h3><p>בקיץ מצטננים במים קרירים, ובחורף אפשר למלא במים חמים. בחצר הפרטית, מתחת לעצי הזית.</p></div>
+      <div class="feature"><div class="ic">🔥</div><h3>קמין גז</h3><p>לערבי חורף חמימים, עם תה או יין.</p></div>
+      <div class="feature"><div class="ic">🎬</div><h3>סרט במיטה</h3><p>מקרן ומסך גדול מול המיטה. רק להתכרבל וללחוץ על play.</p></div>
+      <div class="feature"><div class="ic">🍳</div><h3>מטבח מאובזר</h3><p>כל מה שצריך לבישול בסיסי, קפה ותה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">גלריה</div>
+    <h2>להרגיש את המקום</h2>
+    <div class="gallery">
+      <figure class="g1"><img loading="lazy" src="images/tub-through-curtains.jpg" alt="השכשוכית בחצר, מבעד לדלתות הפתוחות והווילונות"></figure>
+      <figure class="g2"><img loading="lazy" src="images/living-cushions.jpg" alt="פינת ישיבה עם כריות באור שמש"></figure>
+      <figure class="g3"><img loading="lazy" src="images/bed-projector.jpg" alt="המיטה והמקרן"></figure>
+      <figure class="g4"><img loading="lazy" src="images/doors-view.jpg" alt="מבט מהבקתה החוצה אל החצר והנדנדה"></figure>
+      <figure class="g5"><img loading="lazy" src="images/interior-kitchen-bed.jpg" alt="המטבח והמיטה"></figure>
+      <figure class="g6"><img loading="lazy" src="images/bed-nook.jpg" alt="פינת השינה"></figure>
+      <figure class="g7"><img loading="lazy" src="images/entrance-doors.jpg" alt="דלתות הכניסה מעץ"></figure>
+      <figure class="g8"><img loading="lazy" src="images/patio-table.jpg" alt="פינת ישיבה בחוץ"></figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="moment" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">רגע בבקתה</div>
+    <h2>ככה זה מרגיש</h2>
+    <div class="video-box">
+      <video autoplay muted loop playsinline preload="metadata" poster="images/video-poster.jpg">
+        <source src="videos/cabin-day.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#e3e8cf">פרטיות מלאה</div>
+      <h2>רק אתם והטבע</h2>
+      <p>לבקתה חצר פרטית וסגורה, מוקפת צמחייה. אפשר ליהנות מהשכשוכית, קרירה בקיץ או חמה בחורף, בשקט ובפרטיות.</p>
+    </div>
+    <img loading="lazy" src="images/curtain-tub.jpg" alt="וילון ושכשוכית בחצר">
+  </div>
+</section>
+
+<section id="klil" class="klil">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">המקום</div>
+      <h2>כליל, כפר אקולוגי בגליל המערבי</h2>
+      <p>כליל הוקם בסוף שנות השבעים כיישוב אקולוגי, על גבעות מכוסות זיתים בין נהריה לגליל. הכפר אינו מחובר לרשת החשמל, והחשמל בו מגיע מהשמש ומהרוח.</p>
+      <p>גרים כאן אנשים מעולמות הטבע, האמנות, היצירה והטיפול, והבתים בנויים כל אחד בסגנון משלו, פזורים בין שבילי עפר. הקצב איטי, האוויר נקי, ובלילה שומעים בעיקר צרצרים.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="eyebrow">מחירים</div>
+    <h2>מחיר ללילה</h2>
+    <p class="lead">באמצע השבוע הבקתה הכי שקטה, וגם המחיר נעים יותר.</p>
+    <div class="prices">
+      <!-- לעדכן כאן מחירים. אותם מספרים מופיעים גם ב-PRICES בסקריפט למטה -->
+      <div class="price hl"><div class="k">ראשון עד רביעי</div><div class="v">₪570</div><div class="s">שני לילות באמצע השבוע ב-₪1,050</div></div>
+      <div class="price"><div class="k">חמישי</div><div class="v">₪750</div><div class="s">ללילה</div></div>
+      <div class="price"><div class="k">שישי</div><div class="v">₪800</div><div class="s">ללילה</div></div>
+      <div class="price"><div class="k">מוצאי שבת</div><div class="v">₪700</div><div class="s">ללילה</div></div>
+    </div>
+    <p class="note">מקבלים כרטיס מילואים 💚 · הזמנה ישירה, בלי עמלות של אתרי הזמנות.</p>
+  </div>
+</section>
+
+<section id="availability" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">זמינות</div>
+    <h2>בחרו תאריכים</h2>
+    <p class="lead">לוחצים על הלילות שמתאימים לכם, ושולחים לנו הודעה. נחזור אליכם עם קישור לתשלום.</p>
+    <div class="cal-card">
+      <div class="cal-head">
+        <h3>לילות פנויים</h3>
+        <div class="cal-nav">
+          <button id="prev" aria-label="חודש קודם">→</button>
+          <button id="next" aria-label="חודש הבא">←</button>
+        </div>
+      </div>
+      <div class="months" id="months"></div>
+      <div class="legend"><span class="lg-free">פנוי</span><span class="lg-busy">תפוס</span><span class="lg-sel">הבחירה שלכם</span></div>
+      <div class="cal-status" id="calStatus">טוען זמינות…</div>
+      <div class="summary" id="summary">
+        <div class="row">
+          <div><div id="sumDates"></div><strong id="sumPrice"></strong> <span style="color:var(--muted);font-size:.9rem">(מחיר משוער)</span></div>
+          <button class="btn dark" id="sendBtn">שלחו לנו את התאריכים</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">שאלות נפוצות</div>
+    <h2>טוב לדעת</h2>
+    <details><summary>יש ארוחת בוקר?</summary><p>אנחנו לא מכינים ארוחות בוקר, אבל אפשר לתאם מראש עם אנשים מהכפר שמביאים ארוחת בוקר עד הבקתה.</p></details>
+    <details><summary>אפשר להזמין עיסוי?</summary><p>כן. אפשר לתאם מראש מעסים מהכפר שמגיעים לבקתה.</p></details>
+    <details><summary>מה עם כשרות?</summary><p>אנחנו משתדלים מאוד לשמור על מטבח כשר, בלי תעודת כשרות.</p></details>
+    <details><summary>אפשר לשלם עם כרטיס מילואים?</summary><p>כן, בשמחה.</p></details>
+    <details><summary>השכשוכית מחוממת?</summary><p>היא לא מחממת את המים בעצמה. בקיץ ממלאים אותה במים קרירים ומצטננים, ובחורף אפשר למלא אותה במים חמים ולעשות אמבטיה חמה בחוץ.</p></details>
+    <details><summary>זה מתאים רק לזוגות?</summary><p>הבקתה מתאימה במיוחד לזוגות, אבל גם משפחות קטנות וחברים מוזמנים. כתבו לנו כמה אתם, ונבדוק יחד שזה מתאים.</p></details>
+    <details><summary>מה יש בכליל?</summary><p>כליל הוא יישוב אקולוגי קטן בגליל המערבי, בין זיתים וגבעות. בכפר יש בתי קפה ומקומות אוכל קטנים, יוצרים ומטפלים, ואפשר לתאם מראש ארוחת בוקר או עיסוי עם אנשים מהכפר.</p></details>
+    <details><summary>הבקתה פרטית?</summary><p>כן. לבקתה חצר פרטית וסגורה, מוקפת צמחייה.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>מתחשק לכם קצת שקט?</h2>
+    <p>כתבו לנו, ונשמח לעזור לכם למצוא את התאריך המתאים.</p>
+    <div class="actions">
+      <a class="btn" href="#availability">לתאריכים הפנויים</a>
+      <a class="btn ghost" href="https://wa.me/972525245830?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%A6%D7%99%D7%A0%D7%95%20%D7%9C%D7%A9%D7%90%D7%95%D7%9C%20%D7%A2%D7%9C%20%D7%94%D7%91%D7%A7%D7%AA%D7%94%20%F0%9F%99%82" target="_blank" rel="noopener">וואטסאפ</a>
+      <a class="btn ghost" id="igLink" href="https://ig.me/m/luzcabin" target="_blank" rel="noopener">הודעה באינסטגרם</a>
+    </div>
+  </div>
+</section>
+
+<footer>Luz Cabin · כליל, הגליל המערבי</footer>
+
+<div class="float-cta"><a class="btn dark" href="#availability">בדיקת תאריכים פנויים</a></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== הגדרות ===== */
+const PRICES = {weekday:570, thu:750, fri:800, sat:700, twoMidweek:1050}; // ₪
+const WHATSAPP = "972525245830";            // מספר וואטסאפ בפורמט בינלאומי, לדוגמה "9725XXXXXXXX". ריק = הודעה באינסטגרם
+const INSTAGRAM = "luzcabin";
+const AVAILABILITY_URL = "/api/availability";
+window.FALLBACK_BUSY = window.FALLBACK_BUSY || [];  // משמש רק אם הפונקציה לא זמינה
+
+/* ===== לוח זמינות ===== */
+const HE_MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const HE_DOW=["א","ב","ג","ד","ה","ו","ש"];
+let busy=new Set(), sel=[], offset=0;
+const today=new Date(); today.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmt=d=>`${d.getDate()}.${d.getMonth()+1}`;
+const parse=s=>{const [y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
+
+function nightPrice(d){const w=d.getDay(); if(w===4)return PRICES.thu; if(w===5)return PRICES.fri; if(w===6)return PRICES.sat; return PRICES.weekday;}
+
+function render(){
+  const box=document.getElementById("months"); box.innerHTML="";
+  for(let k=0;k<2;k++){
+    const first=new Date(today.getFullYear(),today.getMonth()+offset+k,1);
+    const m=document.createElement("div"); m.className="m";
+    m.innerHTML=`<h4>${HE_MONTHS[first.getMonth()]} ${first.getFullYear()}</h4>`;
+    const g=document.createElement("div"); g.className="grid";
+    HE_DOW.forEach(x=>g.insertAdjacentHTML("beforeend",`<div class="dow">${x}</div>`));
+    for(let i=0;i<first.getDay();i++) g.insertAdjacentHTML("beforeend","<div></div>");
+    const days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+    for(let d=1;d<=days;d++){
+      const dt=new Date(first.getFullYear(),first.getMonth(),d), key=iso(dt);
+      const b=document.createElement("button"); b.className="day"; b.textContent=d;
+      if(dt<today){b.classList.add("past");b.disabled=true}
+      else if(busy.has(key)){b.classList.add("busy");b.disabled=true;b.title="תפוס"}
+      else{b.classList.add("free"); if(sel.includes(key))b.classList.add("sel"); b.onclick=()=>pick(key)}
+      g.appendChild(b);
+    }
+    m.appendChild(g); box.appendChild(m);
+  }
+  document.getElementById("prev").disabled = offset===0;
+  document.getElementById("next").disabled = offset>=10;
+}
+
+function pick(key){
+  if(sel.length===1 && key>sel[0]){
+    // בחירת טווח: מהלילה הראשון עד הנוכחי, אם כל הלילות פנויים
+    const range=[]; let d=parse(sel[0]); const end=parse(key);
+    while(d<=end){const k=iso(d); if(busy.has(k)){toast("יש לילה תפוס בטווח הזה");return} range.push(k); d.setDate(d.getDate()+1)}
+    sel=range;
+  } else sel=[key];
+  render(); summary();
+}
+
+function summary(){
+  const box=document.getElementById("summary");
+  if(!sel.length){box.classList.remove("show");return}
+  const nights=sel.map(parse), checkout=new Date(nights[nights.length-1]); checkout.setDate(checkout.getDate()+1);
+  let total=nights.reduce((s,d)=>s+nightPrice(d),0);
+  const allMid=nights.every(d=>d.getDay()<=3);
+  if(allMid && nights.length===2) total=PRICES.twoMidweek;
+  document.getElementById("sumDates").textContent=`${nights.length===1?"לילה אחד":nights.length+" לילות"}: מ-${fmt(nights[0])} עד ${fmt(checkout)}`;
+  document.getElementById("sumPrice").textContent=`₪${total.toLocaleString("he-IL")}`;
+  box.classList.add("show");
+  box.dataset.msg=`היי! ראינו את הבקתה ורצינו לבדוק לגבי ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} 🙂`;
+}
+
+document.getElementById("sendBtn").onclick=async()=>{
+  const msg=document.getElementById("summary").dataset.msg||"";
+  if(WHATSAPP){window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");return}
+  try{await navigator.clipboard.writeText(msg); toast("ההודעה הועתקה. הדביקו אותה באינסטגרם")}catch(e){}
+  setTimeout(()=>window.open(`https://ig.me/m/${INSTAGRAM}`,"_blank"),600);
+};
+document.getElementById("prev").onclick=()=>{if(offset>0){offset--;render()}};
+document.getElementById("next").onclick=()=>{offset++;render()};
+
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+
+async function load(){
+  const st=document.getElementById("calStatus");
+  try{
+    const r=await fetch(AVAILABILITY_URL,{cache:"no-store"}); if(!r.ok) throw 0;
+    const j=await r.json(); busy=new Set(j.busy||[]); st.textContent="הזמינות מתעדכנת אוטומטית.";
+  }catch(e){
+    busy=new Set(window.FALLBACK_BUSY);
+    st.textContent = window.FALLBACK_BUSY.length ? "תצוגה מקדימה: הזמינות נכונה ל-1.12.2026." : "לא הצלחנו לטעון זמינות כרגע. שלחו לנו הודעה ונבדוק בשבילכם.";
+  }
+  render();
+}
+render(); load();
+
+/* הסתרת הכפתור הצף כשלוח הזמינות על המסך */
+const fc=document.querySelector(".float-cta");
+new IntersectionObserver(es=>es.forEach(e=>fc.classList.toggle("hide",e.isIntersecting)),{threshold:0.05}).observe(document.getElementById("availability"));
+
+/* ===== גלריה ===== */
+const lb=document.getElementById("lightbox");
+document.querySelectorAll(".gallery img").forEach(img=>img.onclick=()=>{lb.querySelector("img").src=img.src;lb.classList.add("open")});
+lb.onclick=()=>lb.classList.remove("open");
+</script>
+</body>
+</html>
