@@ -12,7 +12,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 
-<!-- Meta Pixel: להדביק כאן את הקוד מ-Events Manager כדי למדוד הגעות מהמודעות -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1479026317718081');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1479026317718081&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 
 <style>
   :root{
@@ -368,8 +379,12 @@ function summary(){
   box.dataset.msg=`היי! ראינו את הבקתה ורצינו לבדוק לגבי ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} 🙂`;
 }
 
+function track(ev,data){try{if(window.fbq)fbq('track',ev,data||{})}catch(e){}}
+document.addEventListener("click",e=>{const l=e.target.closest('a[href*="wa.me"],a[href*="ig.me"]');if(l)track("Contact",{content_name:l.href.includes("wa.me")?"whatsapp":"instagram"})});
 document.getElementById("sendBtn").onclick=async()=>{
   const msg=document.getElementById("summary").dataset.msg||"";
+  const val=parseInt((document.getElementById("sumPrice").textContent||"").replace(/[^0-9]/g,""))||0;
+  track("Lead",{value:val,currency:"ILS",content_name:"dates_request"});
   if(WHATSAPP){window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");return}
   try{await navigator.clipboard.writeText(msg); toast("ההודעה הועתקה. הדביקו אותה באינסטגרם")}catch(e){}
   setTimeout(()=>window.open(`https://ig.me/m/${INSTAGRAM}`,"_blank"),600);
