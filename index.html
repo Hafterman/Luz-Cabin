@@ -96,6 +96,7 @@ fbq('track','PageView');
   .klil{background:#f1ede4}
   .klil .wrap>div{max-width:680px}
   .klil p{font-size:1.08rem;margin-top:12px}
+  .klil-link{display:inline-block;margin-top:22px;background:var(--wood-dark);color:var(--paper);text-decoration:none;font-weight:500;padding:12px 24px;border-radius:999px}
 
   /* Prices */
   .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
@@ -140,6 +141,7 @@ fbq('track','PageView');
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+";float:left;color:var(--olive);font-size:1.2rem}
   .faq details[open] summary::after{content:"–"}
+  .faq details p a{color:var(--olive);font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
   .faq p{color:var(--muted);margin-top:8px}
 
   /* Footer CTA */
@@ -164,7 +166,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow" style="color:#e8e2c8">כליל · הגליל המערבי</div>
     <h1>בקתה קטנה,<br>באמצע הטבע</h1>
-    <p>שכשוכית תחת עץ זית, ערבים בחצר, סרט במיטה, ושקט אמיתי שרק טבע יכול לתת.</p>
+    <p>שכשוכית מתחת לעץ הזית, ערבים בחצר, סרט במיטה, ושקט אמיתי של טבע.</p>
     <div class="actions">
       <a class="btn" href="#availability">בדיקת תאריכים פנויים</a>
       <a class="btn ghost" href="#gallery">לראות את הבקתה</a>
@@ -176,12 +178,12 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow">הבקתה</div>
     <h2>כל מה שצריך, ושום דבר מיותר</h2>
-    <p class="lead">בקתת עץ אינטימית בכליל, שנבנתה בעבודת יד. היא מתאימה במיוחד לזוגות, ונעימה גם למשפחה קטנה או לכמה חברים שמחפשים פרטיות, זמן ביחד ושקט. בקיץ טובלים בשכשוכית ונשארים בחצר עד מאוחר, ובחורף ממלאים אותה במים חמים ומדליקים את הקמין.</p>
+    <p class="lead">בקתת עץ קטנה ואינטימית בכליל, שבנינו בעבודת יד. היא מתאימה במיוחד לזוגות, ונעימה גם למשפחה קטנה או לכמה חברים שמחפשים פרטיות, שקט וזמן ביחד. בקיץ טובלים בשכשוכית ונשארים בחצר עד מאוחר, ובחורף ממלאים אותה במים חמים ומדליקים את הקמין.</p>
     <div class="features">
-      <div class="feature"><div class="ic">🛁</div><h3>שכשוכית בחוץ</h3><p>בקיץ מצטננים במים קרירים, ובחורף אפשר למלא במים חמים. בחצר הפרטית, מתחת לעצי הזית.</p></div>
+      <div class="feature"><div class="ic">🛁</div><h3>שכשוכית בחוץ</h3><p>בחצר הפרטית, מתחת לעצי הזית. בקיץ מצטננים במים קרירים, ובחורף ממלאים אותה במים חמים.</p></div>
       <div class="feature"><div class="ic">🔥</div><h3>קמין גז</h3><p>לערבי חורף חמימים, עם תה או יין.</p></div>
       <div class="feature"><div class="ic">🎬</div><h3>סרט במיטה</h3><p>מקרן ומסך גדול מול המיטה. רק להתכרבל וללחוץ על play.</p></div>
-      <div class="feature"><div class="ic">🍳</div><h3>מטבח מאובזר</h3><p>כל מה שצריך לבישול בסיסי, קפה ותה.</p></div>
+      <div class="feature"><div class="ic">🍳</div><h3>מטבח מאובזר</h3><p>כל מה שצריך לבישול פשוט, וגם קפה ותה.</p></div>
     </div>
   </div>
 </section>
@@ -221,7 +223,7 @@ fbq('track','PageView');
     <div>
       <div class="eyebrow" style="color:#e3e8cf">פרטיות מלאה</div>
       <h2>רק אתם והטבע</h2>
-      <p>לבקתה חצר פרטית וסגורה, מוקפת צמחייה. אפשר ליהנות מהשכשוכית, קרירה בקיץ או חמה בחורף, בשקט ובפרטיות.</p>
+      <p>לבקתה חצר פרטית וסגורה, מוקפת צמחייה, כך שאפשר ליהנות מהשכשוכית בשקט מלא, בקיץ ובחורף.</p>
     </div>
     <img loading="lazy" src="images/curtain-tub.jpg" alt="וילון ושכשוכית בחצר">
   </div>
@@ -232,8 +234,9 @@ fbq('track','PageView');
     <div>
       <div class="eyebrow">המקום</div>
       <h2>כליל, כפר אקולוגי בגליל המערבי</h2>
-      <p>כליל הוקם בסוף שנות השבעים כיישוב אקולוגי, על גבעות מכוסות זיתים בין נהריה לגליל. הכפר אינו מחובר לרשת החשמל, והחשמל בו מגיע מהשמש ומהרוח.</p>
+      <p>כליל הוקם בסוף שנות השבעים כיישוב אקולוגי, בין גבעות ומטעי זיתים בגליל המערבי. הכפר לא מחובר לרשת החשמל הארצית, ובכל זאת חשמל יש בו בשפע: הוא מגיע מהשמש ומהרוח.</p>
       <p>גרים כאן אנשים מעולמות הטבע, האמנות, היצירה והטיפול, והבתים בנויים כל אחד בסגנון משלו, פזורים בין שבילי עפר. הקצב איטי, האוויר נקי, ובלילה שומעים בעיקר צרצרים.</p>
+      <a class="klil-link" href="restaurants.html">ההמלצות שלנו: איפה לאכול באזור ←</a>
     </div>
   </div>
 </section>
@@ -284,13 +287,14 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow">שאלות נפוצות</div>
     <h2>טוב לדעת</h2>
-    <details><summary>יש ארוחת בוקר?</summary><p>אנחנו לא מכינים ארוחות בוקר, אבל אפשר לתאם מראש עם אנשים מהכפר שמביאים ארוחת בוקר עד הבקתה.</p></details>
-    <details><summary>אפשר להזמין עיסוי?</summary><p>כן. אפשר לתאם מראש מעסים מהכפר שמגיעים לבקתה.</p></details>
+    <details><summary>יש ארוחת בוקר?</summary><p>כן, ויש מבחר גדול. בכליל יש הרבה אנשים שמבשלים באהבה: ארוחות בוקר כפריות שמגיעות עד הבקתה, ארוחות ערב, אוכל טבעוני, סושי, מטבח כשר בהזמנה ועוד. מתאמים ישירות איתם, רק צריך להזמין מראש. <a href="klil-cooks.pdf" target="_blank" rel="noopener">לרשימת המבשלים בכליל (PDF)</a></p></details>
+    <details><summary>אפשר להזמין עיסוי?</summary><p>כן. אפשר לתאם מראש עם מעסים מהכפר שמגיעים עד הבקתה.</p></details>
     <details><summary>מה עם כשרות?</summary><p>אנחנו משתדלים מאוד לשמור על מטבח כשר, בלי תעודת כשרות.</p></details>
     <details><summary>אפשר לשלם עם כרטיס מילואים?</summary><p>כן, בשמחה.</p></details>
     <details><summary>השכשוכית מחוממת?</summary><p>היא לא מחממת את המים בעצמה. בקיץ ממלאים אותה במים קרירים ומצטננים, ובחורף אפשר למלא אותה במים חמים ולעשות אמבטיה חמה בחוץ.</p></details>
     <details><summary>זה מתאים רק לזוגות?</summary><p>הבקתה מתאימה במיוחד לזוגות, אבל גם משפחות קטנות וחברים מוזמנים. כתבו לנו כמה אתם, ונבדוק יחד שזה מתאים.</p></details>
-    <details><summary>מה יש בכליל?</summary><p>כליל הוא יישוב אקולוגי קטן בגליל המערבי, בין זיתים וגבעות. בכפר יש בתי קפה ומקומות אוכל קטנים, יוצרים ומטפלים, ואפשר לתאם מראש ארוחת בוקר או עיסוי עם אנשים מהכפר.</p></details>
+    <details><summary>מה יש בכליל?</summary><p>כליל הוא יישוב אקולוגי קטן בגליל המערבי, בין זיתים וגבעות. בכפר יש בתי קפה ומקומות אוכל קטנים, יוצרים ומטפלים, ואפשר לתאם מראש ארוחות ועיסויים עם אנשים מהכפר.</p></details>
+    <details><summary>יש מסעדות ובתי קפה באזור?</summary><p>הרבה. בכפר עצמו יש כמה בתי קפה, ובסביבה יש מאפיות משובחות, חומוסיות, מסעדות דגים בעכו ומסעדות שף מול הים. <a href="restaurants.html">לרשימת ההמלצות שלנו</a></p></details>
     <details><summary>הבקתה פרטית?</summary><p>כן. לבקתה חצר פרטית וסגורה, מוקפת צמחייה.</p></details>
   </div>
 </section>
@@ -307,7 +311,7 @@ fbq('track','PageView');
   </div>
 </section>
 
-<footer>Luz Cabin · כליל, הגליל המערבי</footer>
+<footer>Luz Cabin · כליל, הגליל המערבי · <a href="restaurants.html">איפה לאכול באזור</a></footer>
 
 <div class="float-cta"><a class="btn dark" href="#availability">בדיקת תאריכים פנויים</a></div>
 <div class="lightbox" id="lightbox"><img alt=""></div>
