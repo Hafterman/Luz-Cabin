@@ -99,13 +99,6 @@ fbq('track','PageView');
   .klil-link{display:inline-block;margin-top:22px;background:var(--wood-dark);color:var(--paper);text-decoration:none;font-weight:500;padding:12px 24px;border-radius:999px}
 
   /* Prices */
-  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
-  .price{background:var(--paper);border-radius:var(--radius);padding:24px;text-align:center}
-  .price.hl{background:var(--wood-dark);color:var(--paper)}
-  .price .k{font-size:.95rem;color:var(--muted)}
-  .price.hl .k{color:#e8d9c4}
-  .price .v{font-family:"Frank Ruhl Libre",serif;font-size:2.1rem;font-weight:700;margin:4px 0}
-  .price .s{font-size:.88rem;opacity:.8}
   .note{margin-top:18px;color:var(--muted);font-size:.95rem}
 
   /* Calendar */
@@ -241,27 +234,13 @@ fbq('track','PageView');
   </div>
 </section>
 
-<section id="prices">
-  <div class="wrap">
-    <div class="eyebrow">מחירים</div>
-    <h2>מחיר ללילה</h2>
-    <p class="lead">באמצע השבוע הבקתה הכי שקטה, וגם המחיר נעים יותר.</p>
-    <div class="prices">
-      <!-- לעדכן כאן מחירים. אותם מספרים מופיעים גם ב-PRICES בסקריפט למטה -->
-      <div class="price hl"><div class="k">ראשון עד רביעי</div><div class="v">₪570</div><div class="s">שני לילות באמצע השבוע ב-₪1,050</div></div>
-      <div class="price"><div class="k">חמישי</div><div class="v">₪750</div><div class="s">ללילה</div></div>
-      <div class="price"><div class="k">שישי</div><div class="v">₪800</div><div class="s">ללילה</div></div>
-      <div class="price"><div class="k">מוצאי שבת</div><div class="v">₪700</div><div class="s">ללילה</div></div>
-    </div>
-    <p class="note">מקבלים כרטיס מילואים 💚 · הזמנה ישירה, בלי עמלות של אתרי הזמנות.</p>
-  </div>
-</section>
 
-<section id="availability" style="padding-top:0">
+<section id="availability">
   <div class="wrap">
     <div class="eyebrow">זמינות</div>
     <h2>בחרו תאריכים</h2>
-    <p class="lead">לוחצים על הלילות שמתאימים לכם, ושולחים לנו הודעה. נחזור אליכם עם קישור לתשלום.</p>
+    <p class="lead">לוחצים על הלילות שמתאימים לכם, ושולחים לנו הודעה. נחזור אליכם עם כל הפרטים.</p>
+    <p class="note" style="margin-top:8px">הזמנה ישירה, בלי עמלות של אתרי הזמנות · מקבלים כרטיס מילואים 💚</p>
     <div class="cal-card">
       <div class="cal-head">
         <h3>לילות פנויים</h3>
@@ -275,7 +254,7 @@ fbq('track','PageView');
       <div class="cal-status" id="calStatus">טוען זמינות…</div>
       <div class="summary" id="summary">
         <div class="row">
-          <div><div id="sumDates"></div><strong id="sumPrice"></strong> <span style="color:var(--muted);font-size:.9rem">(מחיר משוער)</span></div>
+          <div><div id="sumDates"></div></div>
           <button class="btn dark" id="sendBtn">שלחו לנו את התאריכים</button>
         </div>
       </div>
@@ -287,13 +266,13 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow">שאלות נפוצות</div>
     <h2>טוב לדעת</h2>
-    <details><summary>יש ארוחת בוקר?</summary><p>כן, ויש מבחר גדול. בכליל יש הרבה אנשים שמבשלים באהבה: ארוחות בוקר כפריות שמגיעות עד הבקתה, ארוחות ערב, אוכל טבעוני, סושי, מטבח כשר בהזמנה ועוד. מתאמים ישירות איתם, רק צריך להזמין מראש. <a href="klil-cooks.pdf" target="_blank" rel="noopener">לרשימת המבשלים בכליל (PDF)</a></p></details>
-    <details><summary>אפשר להזמין עיסוי?</summary><p>כן. אפשר לתאם מראש עם מעסים מהכפר שמגיעים עד הבקתה.</p></details>
-    <details><summary>מה עם כשרות?</summary><p>אנחנו משתדלים מאוד לשמור על מטבח כשר, בלי תעודת כשרות.</p></details>
+    <details><summary>יש ארוחת בוקר?</summary><p>אנחנו לא מכינים ארוחות בוקר, אבל ביישוב יש הרבה אפשרויות: אנשים מהכפר שמבשלים באהבה ומביאים ארוחות בוקר כפריות עד הבקתה, וגם ארוחות ערב, אוכל טבעוני, סושי, מטבח כשר בהזמנה ועוד. מתאמים ישירות איתם, רק צריך להזמין מראש. <a href="klil-cooks.pdf" target="_blank" rel="noopener">לרשימת המבשלים בכליל (PDF)</a></p></details>
+    <details><summary>אפשר להזמין עיסוי או טיפול?</summary><p>כן. בכליל יש הרבה מטפלים: עיסויים וגם טיפולים אלטרנטיביים מסוגים שונים. עיסוי אפשר לתאם מראש גם עד הבקתה. <a href="https://clil.org.il/%d7%a2%d7%99%d7%a1%d7%95%d7%99%d7%99%d7%9d-%d7%95%d7%98%d7%99%d7%a4%d7%95%d7%9c%d7%99%d7%9d/" target="_blank" rel="noopener">לרשימת המטפלים באתר היישוב</a></p></details>
+    <details><summary>מה עם כשרות?</summary><p>המטבח בבקתה צמחוני, ואנחנו משתדלים לשמור עליו כשר.</p></details>
     <details><summary>אפשר לשלם עם כרטיס מילואים?</summary><p>כן, בשמחה.</p></details>
     <details><summary>השכשוכית מחוממת?</summary><p>היא לא מחממת את המים בעצמה. בקיץ ממלאים אותה במים קרירים ומצטננים, ובחורף אפשר למלא אותה במים חמים ולעשות אמבטיה חמה בחוץ.</p></details>
     <details><summary>זה מתאים רק לזוגות?</summary><p>הבקתה מתאימה במיוחד לזוגות, אבל גם משפחות קטנות וחברים מוזמנים. כתבו לנו כמה אתם, ונבדוק יחד שזה מתאים.</p></details>
-    <details><summary>מה יש בכליל?</summary><p>כליל הוא יישוב אקולוגי קטן בגליל המערבי, בין זיתים וגבעות. בכפר יש בתי קפה ומקומות אוכל קטנים, יוצרים ומטפלים, ואפשר לתאם מראש ארוחות ועיסויים עם אנשים מהכפר.</p></details>
+    <details><summary>מה יש בכליל?</summary><p>כליל הוא יישוב אקולוגי קטן בגליל המערבי, בין זיתים וגבעות. בכפר יש בתי קפה ומקומות אוכל קטנים, יוצרים ומטפלים, ואפשר לתאם מראש ארוחות, עיסויים וטיפולים עם אנשים מהכפר.</p></details>
     <details><summary>יש מסעדות ובתי קפה באזור?</summary><p>הרבה. בכפר עצמו יש כמה בתי קפה, ובסביבה יש מאפיות משובחות, חומוסיות, מסעדות דגים בעכו ומסעדות שף מול הים. <a href="restaurants.html">לרשימת ההמלצות שלנו</a></p></details>
     <details><summary>הבקתה פרטית?</summary><p>כן. לבקתה חצר פרטית וסגורה, מוקפת צמחייה.</p></details>
   </div>
@@ -319,7 +298,6 @@ fbq('track','PageView');
 
 <script>
 /* ===== הגדרות ===== */
-const PRICES = {weekday:570, thu:750, fri:800, sat:700, twoMidweek:1050}; // ₪
 const WHATSAPP = "972525245830";            // מספר וואטסאפ בפורמט בינלאומי, לדוגמה "9725XXXXXXXX". ריק = הודעה באינסטגרם
 const INSTAGRAM = "luzcabin";
 const AVAILABILITY_URL = "/api/availability";
@@ -334,7 +312,6 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const fmt=d=>`${d.getDate()}.${d.getMonth()+1}`;
 const parse=s=>{const [y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
 
-function nightPrice(d){const w=d.getDay(); if(w===4)return PRICES.thu; if(w===5)return PRICES.fri; if(w===6)return PRICES.sat; return PRICES.weekday;}
 
 function render(){
   const box=document.getElementById("months"); box.innerHTML="";
@@ -374,11 +351,7 @@ function summary(){
   const box=document.getElementById("summary");
   if(!sel.length){box.classList.remove("show");return}
   const nights=sel.map(parse), checkout=new Date(nights[nights.length-1]); checkout.setDate(checkout.getDate()+1);
-  let total=nights.reduce((s,d)=>s+nightPrice(d),0);
-  const allMid=nights.every(d=>d.getDay()<=3);
-  if(allMid && nights.length===2) total=PRICES.twoMidweek;
   document.getElementById("sumDates").textContent=`${nights.length===1?"לילה אחד":nights.length+" לילות"}: מ-${fmt(nights[0])} עד ${fmt(checkout)}`;
-  document.getElementById("sumPrice").textContent=`₪${total.toLocaleString("he-IL")}`;
   box.classList.add("show");
   box.dataset.msg=`היי! ראינו את הבקתה ורצינו לבדוק לגבי ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} 🙂`;
 }
@@ -387,8 +360,7 @@ function track(ev,data){try{if(window.fbq)fbq('track',ev,data||{})}catch(e){}}
 document.addEventListener("click",e=>{const l=e.target.closest('a[href*="wa.me"],a[href*="ig.me"]');if(l)track("Contact",{content_name:l.href.includes("wa.me")?"whatsapp":"instagram"})});
 document.getElementById("sendBtn").onclick=async()=>{
   const msg=document.getElementById("summary").dataset.msg||"";
-  const val=parseInt((document.getElementById("sumPrice").textContent||"").replace(/[^0-9]/g,""))||0;
-  track("Lead",{value:val,currency:"ILS",content_name:"dates_request"});
+  track("Lead",{content_name:"dates_request"});
   if(WHATSAPP){window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");return}
   try{await navigator.clipboard.writeText(msg); toast("ההודעה הועתקה. הדביקו אותה באינסטגרם")}catch(e){}
   setTimeout(()=>window.open(`https://ig.me/m/${INSTAGRAM}`,"_blank"),600);
