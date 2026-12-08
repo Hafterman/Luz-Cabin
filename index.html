@@ -10,7 +10,7 @@
 <meta property="og:image" content="images/hero-tub-olive.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
 
 <!-- Meta Pixel -->
 <script>
@@ -126,6 +126,11 @@ fbq('track','PageView');
   .summary.show{display:block}
   .summary .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
   .summary strong{font-size:1.1rem}
+  .price-lines{margin-top:10px;font-size:.95rem;color:var(--muted)}
+  .price-lines .pl{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+  .price-lines .total{border-top:1px solid #ddd2c4;margin-top:6px;padding-top:8px;color:var(--ink);font-weight:600;font-size:1.08rem}
+  .price-key{margin-top:16px;font-size:.92rem;color:var(--ink)}
+  .price-key small{color:var(--muted)}
   .cal-status{font-size:.9rem;color:var(--muted);margin-top:10px}
 
   /* Extras / FAQ */
@@ -149,6 +154,45 @@ fbq('track','PageView');
   @media (max-width:700px){.float-cta{display:flex;justify-content:center}.float-cta .btn{box-shadow:0 10px 30px rgba(0,0,0,.25);width:100%;justify-content:center}}
   .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
   .toast.show{opacity:1}
+
+:root{--cream:#f6f2ec;--paper:#fbf8f3;--wood:#8a6a4f;--wood-dark:#2f2924;--olive:#8c6f52;--olive-soft:#ece4d8;--ink:#2f2924;--muted:#7d7266;--busy:#efebe5;--radius:4px}
+body{font-family:"Assistant",sans-serif;font-weight:300;font-size:17px}
+h1,h2,h3,.brand{font-family:"Bellefair",serif;font-weight:400}
+h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:.01em}
+.hero h1{font-size:clamp(2.8rem,9vw,5rem);font-weight:400;letter-spacing:.01em}
+.eyebrow{letter-spacing:.32em;font-weight:400;font-size:.78rem;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.feature{background:transparent;box-shadow:none;border-top:1px solid #d9cfc2;border-radius:0;padding:22px 0 8px}
+.feature .ic{display:none}
+.feature h3{font-size:1.45rem}
+.btn{border-radius:2px;letter-spacing:.12em;font-weight:400;padding:15px 28px;font-size:.92rem}
+.gallery{gap:6px}.gallery figure{border-radius:2px}
+.band{background:#3b342d}
+.band img,.video-box{border-radius:2px}
+.cal-card,.faq details{box-shadow:none;border:1px solid #e4dbcf;border-radius:4px}
+.day{border-radius:2px}
+.day.free{background:#e7dccb}.day.busy{background:transparent;color:#c4b8a8}.lg-busy::before{background:transparent;border:1px solid #ddd2c4}
+.klil-link{border-radius:2px;letter-spacing:.1em}
+.cta{background:#2f2924}
+
+.gallery .g1{border-radius:999px 999px 2px 2px}
+.band img{border-radius:999px 999px 2px 2px}
+.video-box{border-radius:999px 999px 2px 2px}
+.feature .ic{display:block;color:#a0714f;margin-bottom:10px}.band{background:#55603f}
+
+.topnav{position:absolute;top:22px;left:22px;z-index:2;display:flex;gap:18px}
+.topnav a{color:#fff;text-decoration:none;font-size:.88rem;letter-spacing:.06em;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+@media (max-width:420px){.topnav{gap:12px}.topnav a{font-size:.8rem;letter-spacing:0}.brand{font-size:1.05rem}}
+.exp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.exp{display:flex;flex-direction:column;background:var(--paper);border:1px solid #e4dbcf;border-radius:4px;padding:26px 22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.exp:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(47,41,36,.08)}
+.exp .ic{color:#a0714f;margin-bottom:12px}
+.exp h3{font-size:1.5rem;color:var(--wood-dark);margin-bottom:6px}
+.exp p{color:var(--muted);font-size:1rem;margin-top:0;flex:1}
+.exp .go{margin-top:16px;color:#a0714f;font-weight:400;letter-spacing:.06em;font-size:.95rem}
+.klil .wrap>.exp-cards{max-width:none}
+.klil-story{max-width:680px;margin-top:44px;padding-top:28px;border-top:1px solid #ddd2c4}
+.klil-story h3{font-size:1.5rem;color:var(--wood-dark)}
 </style>
 </head>
 <body>
@@ -156,9 +200,10 @@ fbq('track','PageView');
 <header class="hero">
   <img src="images/hero-tub-olive.jpg" alt="הבקתה עם השכשוכית מתחת לעץ הזית">
   <div class="brand">LUZ CABIN</div>
+  <nav class="topnav"><a href="#klil">החוויה בכליל</a><a href="#availability">מחירים וזמינות</a></nav>
   <div class="wrap">
     <div class="eyebrow" style="color:#e8e2c8">כליל · הגליל המערבי</div>
-    <h1>בקתה קטנה,<br>באמצע הטבע</h1>
+    <h1>בקתה מקסימה,<br>באמצע הטבע</h1>
     <p>שכשוכית מתחת לעץ הזית, ערבים בחצר, סרט במיטה, ושקט אמיתי של טבע.</p>
     <div class="actions">
       <a class="btn" href="#availability">בדיקת תאריכים פנויים</a>
@@ -170,13 +215,13 @@ fbq('track','PageView');
 <section id="about">
   <div class="wrap">
     <div class="eyebrow">הבקתה</div>
-    <h2>כל מה שצריך, ושום דבר מיותר</h2>
-    <p class="lead">בקתת עץ קטנה ואינטימית בכליל, שבנינו בעבודת יד. היא מתאימה במיוחד לזוגות, ונעימה גם למשפחה קטנה או לכמה חברים שמחפשים פרטיות, שקט וזמן ביחד. בקיץ טובלים בשכשוכית ונשארים בחצר עד מאוחר, ובחורף ממלאים אותה במים חמים ומדליקים את הקמין.</p>
+    <h2>נבנתה בעבודת יד, פרט אחר פרט</h2>
+    <p class="lead">בקתת עץ מקסימה בכליל, שבנינו בעבודת יד, וכל פרט בה נבחר ועוצב בקפידה. היא מתאימה במיוחד לזוגות, ונעימה גם למשפחה קטנה או לכמה חברים שמחפשים פרטיות, שקט וזמן ביחד. בקיץ טובלים בשכשוכית ונשארים בחצר עד מאוחר, ובחורף ממלאים אותה במים חמים ומדליקים את הקמין.</p>
     <div class="features">
-      <div class="feature"><div class="ic">🛁</div><h3>שכשוכית בחוץ</h3><p>בחצר הפרטית, מתחת לעצי הזית. בקיץ מצטננים במים קרירים, ובחורף ממלאים אותה במים חמים.</p></div>
-      <div class="feature"><div class="ic">🔥</div><h3>קמין גז</h3><p>לערבי חורף חמימים, עם תה או יין.</p></div>
-      <div class="feature"><div class="ic">🎬</div><h3>סרט במיטה</h3><p>מקרן ומסך גדול מול המיטה. רק להתכרבל וללחוץ על play.</p></div>
-      <div class="feature"><div class="ic">🍳</div><h3>מטבח מאובזר</h3><p>כל מה שצריך לבישול פשוט, וגם קפה ותה.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2zM6 11V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg></div><h3>שכשוכית בחוץ</h3><p>בחצר הפרטית, מתחת לעצי הזית. בקיץ מצטננים במים קרירים, ובחורף ממלאים אותה במים חמים.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-8z"/></svg></div><h3>קמין גז</h3><p>לערבי חורף חמימים, עם תה או יין.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM10 8.5v4l3.5-2zM9 21h6M12 16v5"/></svg></div><h3>סרט במיטה</h3><p>מקרן ומסך גדול מול המיטה. רק להתכרבל וללחוץ על play.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2.5 0 4M12.5 3c-1 1.5 1 2.5 0 4"/></svg></div><h3>מטבח מאובזר</h3><p>כל מה שצריך לבישול פשוט, וגם קפה ותה.</p></div>
     </div>
   </div>
 </section>
@@ -225,11 +270,34 @@ fbq('track','PageView');
 <section id="klil" class="klil">
   <div class="wrap">
     <div>
-      <div class="eyebrow">המקום</div>
-      <h2>כליל, כפר אקולוגי בגליל המערבי</h2>
+      <div class="eyebrow">החוויה בכליל</div>
+      <h2>כליל</h2>
+      <p class="lead">חלק מהקסם הוא האווירה המיוחדת של כליל, וכל מה שיש ליישוב להציע: אוכל טוב, אנשים שמבשלים באהבה, מטפלים, ושקט שקשה למצוא במקום אחר.</p>
+    </div>
+    <div class="exp-cards">
+      <a class="exp" href="restaurants.html">
+        <div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 7 0 9v9"/></svg></div>
+        <h3>איפה לאכול באזור</h3>
+        <p>בתי קפה בכפר, מאפיות, חומוסיות, דגים בעכו ומסעדות שף מול הים. ההמלצות האישיות שלנו.</p>
+        <span class="go">לרשימת המסעדות ←</span>
+      </a>
+      <a class="exp" href="klil-cooks.pdf" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0zM9 4c-1 1.5 1 2.5 0 4M13 4c-1 1.5 1 2.5 0 4"/></svg></div>
+        <h3>קולינריה בכליל</h3>
+        <p>בכפר יש אנשים שמבשלים באהבה: ארוחות בוקר כפריות, ארוחות ערב ועוד. חלקם מאפשרים לתאם הבאה עד הבקתה.</p>
+        <span class="go">לרשימת המבשלים ←</span>
+      </a>
+      <a class="exp" href="https://clil.org.il/%d7%a2%d7%99%d7%a1%d7%95%d7%99%d7%99%d7%9d-%d7%95%d7%98%d7%99%d7%a4%d7%95%d7%9c%d7%99%d7%9d/" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"/></svg></div>
+        <h3>עיסויים וטיפולים</h3>
+        <p>עיסוי עד הבקתה, או טיפולים אלטרנטיביים אצל המטפלים בכפר.</p>
+        <span class="go">לרשימת המטפלים ←</span>
+      </a>
+    </div>
+    <div class="klil-story">
+      <h3>כליל, כפר אקולוגי בגליל המערבי</h3>
       <p>כליל הוקם בסוף שנות השבעים כיישוב אקולוגי, בין גבעות ומטעי זיתים בגליל המערבי. הכפר לא מחובר לרשת החשמל הארצית, ובכל זאת חשמל יש בו בשפע: הוא מגיע מהשמש ומהרוח.</p>
       <p>גרים כאן אנשים מעולמות הטבע, האמנות, היצירה והטיפול, והבתים בנויים כל אחד בסגנון משלו, פזורים בין שבילי עפר. הקצב איטי, האוויר נקי, ובלילה שומעים בעיקר צרצרים.</p>
-      <a class="klil-link" href="restaurants.html">ההמלצות שלנו: איפה לאכול באזור ←</a>
     </div>
   </div>
 </section>
@@ -239,7 +307,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow">זמינות</div>
     <h2>בחרו תאריכים</h2>
-    <p class="lead">לוחצים על הלילות שמתאימים לכם, ושולחים לנו הודעה. נחזור אליכם עם כל הפרטים.</p>
+    <p class="lead">לוחצים על הלילה הראשון ועל הלילה האחרון, והמחיר מחושב אוטומטית. אחר כך שולחים לנו הודעה, ונחזור אליכם לסגירת ההזמנה.</p>
     <p class="note" style="margin-top:8px">הזמנה ישירה, בלי עמלות של אתרי הזמנות · מקבלים כרטיס מילואים 💚</p>
     <div class="cal-card">
       <div class="cal-head">
@@ -250,12 +318,13 @@ fbq('track','PageView');
         </div>
       </div>
       <div class="months" id="months"></div>
+      <div class="price-key">אמצע שבוע 570 ₪ · חמישי 750 ₪ · שישי 800 ₪ · מוצ״ש 700 ₪ <small>(מחיר ללילה)</small></div>
       <div class="legend"><span class="lg-free">פנוי</span><span class="lg-busy">תפוס</span><span class="lg-sel">הבחירה שלכם</span></div>
       <div class="cal-status" id="calStatus">טוען זמינות…</div>
       <div class="summary" id="summary">
         <div class="row">
-          <div><div id="sumDates"></div></div>
-          <button class="btn dark" id="sendBtn">שלחו לנו את התאריכים</button>
+          <div style="flex:1;min-width:220px"><div id="sumDates"></div><div id="sumPrice" class="price-lines"></div></div>
+          <button class="btn dark" id="sendBtn">להזמנת התאריכים</button>
         </div>
       </div>
     </div>
@@ -266,7 +335,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="eyebrow">שאלות נפוצות</div>
     <h2>טוב לדעת</h2>
-    <details><summary>יש ארוחת בוקר?</summary><p>אנחנו לא מכינים ארוחות בוקר, אבל ביישוב יש הרבה אפשרויות: אנשים מהכפר שמבשלים באהבה ומביאים ארוחות בוקר כפריות עד הבקתה, וגם ארוחות ערב, אוכל טבעוני, סושי, מטבח כשר בהזמנה ועוד. מתאמים ישירות איתם, רק צריך להזמין מראש. <a href="klil-cooks.pdf" target="_blank" rel="noopener">לרשימת המבשלים בכליל (PDF)</a></p></details>
+    <details><summary>יש ארוחת בוקר?</summary><p>אנחנו לא מכינים ארוחות בוקר, אבל ביישוב יש הרבה אפשרויות: אנשים מהכפר שמבשלים באהבה ארוחות בוקר כפריות, וגם ארוחות ערב, אוכל טבעוני, סושי, מטבח כשר בהזמנה ועוד. חלקם מאפשרים לתאם הבאה עד הבקתה. מתאמים ישירות איתם, רק צריך להזמין מראש. <a href="klil-cooks.pdf" target="_blank" rel="noopener">לרשימת המבשלים בכליל (PDF)</a></p></details>
     <details><summary>אפשר להזמין עיסוי או טיפול?</summary><p>כן. בכליל יש הרבה מטפלים: עיסויים וגם טיפולים אלטרנטיביים מסוגים שונים. עיסוי אפשר לתאם מראש גם עד הבקתה. <a href="https://clil.org.il/%d7%a2%d7%99%d7%a1%d7%95%d7%99%d7%99%d7%9d-%d7%95%d7%98%d7%99%d7%a4%d7%95%d7%9c%d7%99%d7%9d/" target="_blank" rel="noopener">לרשימת המטפלים באתר היישוב</a></p></details>
     <details><summary>מה עם כשרות?</summary><p>המטבח בבקתה צמחוני, ואנחנו משתדלים לשמור עליו כשר.</p></details>
     <details><summary>אפשר לשלם עם כרטיס מילואים?</summary><p>כן, בשמחה.</p></details>
@@ -301,6 +370,9 @@ fbq('track','PageView');
 const WHATSAPP = "972525245830";            // מספר וואטסאפ בפורמט בינלאומי, לדוגמה "9725XXXXXXXX". ריק = הודעה באינסטגרם
 const INSTAGRAM = "luzcabin";
 const AVAILABILITY_URL = "/api/availability";
+// מחיר ללילה לפי היום שבו הלילה מתחיל: 0=ראשון ... 6=שבת (מוצ״ש)
+const PRICES = {0:570, 1:570, 2:570, 3:570, 4:750, 5:800, 6:700};
+const PRICE_LABELS = {mid:"אמצע שבוע", 4:"חמישי", 5:"שישי", 6:"מוצ״ש"};
 window.FALLBACK_BUSY = window.FALLBACK_BUSY || [];  // משמש רק אם הפונקציה לא זמינה
 
 /* ===== לוח זמינות ===== */
@@ -341,7 +413,7 @@ function pick(key){
   if(sel.length===1 && key>sel[0]){
     // בחירת טווח: מהלילה הראשון עד הנוכחי, אם כל הלילות פנויים
     const range=[]; let d=parse(sel[0]); const end=parse(key);
-    while(d<=end){const k=iso(d); if(busy.has(k)){toast("יש לילה תפוס בטווח הזה");return} range.push(k); d.setDate(d.getDate()+1)}
+    while(d<=end){const k=iso(d); if(busy.has(k)){sel=[key];toast("יש לילה תפוס בטווח, התחלנו בחירה חדשה");render();summary();return} range.push(k); d.setDate(d.getDate()+1)}
     sel=range;
   } else sel=[key];
   render(); summary();
@@ -352,15 +424,24 @@ function summary(){
   if(!sel.length){box.classList.remove("show");return}
   const nights=sel.map(parse), checkout=new Date(nights[nights.length-1]); checkout.setDate(checkout.getDate()+1);
   document.getElementById("sumDates").textContent=`${nights.length===1?"לילה אחד":nights.length+" לילות"}: מ-${fmt(nights[0])} עד ${fmt(checkout)}`;
+  // חישוב מחיר
+  const groups={}; let total=0;
+  nights.forEach(d=>{const w=d.getDay(), k=w<4?"mid":w, p=PRICES[w]; total+=p;
+    (groups[k]=groups[k]||{n:0,p}).n++;});
+  const lines=["mid",4,5,6].filter(k=>groups[k]).map(k=>{const g=groups[k];
+    return `<div class="pl"><span>${PRICE_LABELS[k]} · ${g.n===1?"לילה אחד":g.n+" לילות"} × ${g.p.toLocaleString("he-IL")} ₪</span><span>${(g.n*g.p).toLocaleString("he-IL")} ₪</span></div>`});
+  document.getElementById("sumPrice").innerHTML=lines.join("")+`<div class="pl total"><span>סה״כ</span><span>${total.toLocaleString("he-IL")} ₪</span></div>`;
   box.classList.add("show");
-  box.dataset.msg=`היי! ראינו את הבקתה ורצינו לבדוק לגבי ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} 🙂`;
+  box.dataset.msg=`היי! ראינו את הבקתה ורצינו להזמין ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} (סה״כ ${total.toLocaleString("he-IL")} ₪) 🙂`;
+  box.dataset.total=total;
+  if(!window._ic){window._ic=1; track("InitiateCheckout",{value:total,currency:"ILS"});}
 }
 
 function track(ev,data){try{if(window.fbq)fbq('track',ev,data||{})}catch(e){}}
 document.addEventListener("click",e=>{const l=e.target.closest('a[href*="wa.me"],a[href*="ig.me"]');if(l)track("Contact",{content_name:l.href.includes("wa.me")?"whatsapp":"instagram"})});
 document.getElementById("sendBtn").onclick=async()=>{
   const msg=document.getElementById("summary").dataset.msg||"";
-  track("Lead",{content_name:"dates_request"});
+  track("Lead",{content_name:"dates_request",value:+document.getElementById("summary").dataset.total||0,currency:"ILS"});
   if(WHATSAPP){window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");return}
   try{await navigator.clipboard.writeText(msg); toast("ההודעה הועתקה. הדביקו אותה באינסטגרם")}catch(e){}
   setTimeout(()=>window.open(`https://ig.me/m/${INSTAGRAM}`,"_blank"),600);
