@@ -318,7 +318,7 @@ h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:.01em}
         </div>
       </div>
       <div class="months" id="months"></div>
-      <div class="price-key">אמצע שבוע 570 ₪ · חמישי 750 ₪ · שישי 800 ₪ · מוצ״ש 700 ₪ <small>(מחיר ללילה)</small></div>
+      <div class="price-key">אמצע שבוע 580 ₪ · חמישי 770 ₪ · שישי 850 ₪ · מוצ״ש 720 ₪ <small>(מחיר ללילה. בחגים המחיר שונה ומחושב אוטומטית)</small></div>
       <div class="legend"><span class="lg-free">פנוי</span><span class="lg-busy">תפוס</span><span class="lg-sel">הבחירה שלכם</span></div>
       <div class="cal-status" id="calStatus">טוען זמינות…</div>
       <div class="summary" id="summary">
@@ -371,8 +371,19 @@ const WHATSAPP = "972525245830";            // מספר וואטסאפ בפור�
 const INSTAGRAM = "luzcabin";
 const AVAILABILITY_URL = "/api/availability";
 // מחיר ללילה לפי היום שבו הלילה מתחיל: 0=ראשון ... 6=שבת (מוצ״ש)
-const PRICES = {0:570, 1:570, 2:570, 3:570, 4:750, 5:800, 6:700};
+const PRICES = {0:580, 1:580, 2:580, 3:580, 4:770, 5:850, 6:720};
 const PRICE_LABELS = {mid:"אמצע שבוע", 4:"חמישי", 5:"שישי", 6:"מוצ״ש"};
+// מחירי חגים: התאריך = הלילה שבו נכנסים. כדי להוסיף חג, מוסיפים שורות באותו פורמט
+const HOLIDAY_PRICES = {
+  // פסח 2027
+  "2027-04-21": {p:900, label:"ליל הסדר"},
+  "2027-04-22": {p:900, label:"חול המועד פסח"},
+  "2027-04-23": {p:900, label:"חול המועד פסח"},
+  "2027-04-24": {p:900, label:"חול המועד פסח"},
+  "2027-04-25": {p:700, label:"חול המועד פסח"},
+  "2027-04-26": {p:700, label:"חול המועד פסח"},
+  "2027-04-27": {p:900, label:"שביעי של פסח"},
+};
 window.FALLBACK_BUSY = window.FALLBACK_BUSY || [];  // משמש רק אם הפונקציה לא זמינה
 
 /* ===== לוח זמינות ===== */
@@ -425,11 +436,12 @@ function summary(){
   const nights=sel.map(parse), checkout=new Date(nights[nights.length-1]); checkout.setDate(checkout.getDate()+1);
   document.getElementById("sumDates").textContent=`${nights.length===1?"לילה אחד":nights.length+" לילות"}: מ-${fmt(nights[0])} עד ${fmt(checkout)}`;
   // חישוב מחיר
-  const groups={}; let total=0;
-  nights.forEach(d=>{const w=d.getDay(), k=w<4?"mid":w, p=PRICES[w]; total+=p;
-    (groups[k]=groups[k]||{n:0,p}).n++;});
-  const lines=["mid",4,5,6].filter(k=>groups[k]).map(k=>{const g=groups[k];
-    return `<div class="pl"><span>${PRICE_LABELS[k]} · ${g.n===1?"לילה אחד":g.n+" לילות"} × ${g.p.toLocaleString("he-IL")} ₪</span><span>${(g.n*g.p).toLocaleString("he-IL")} ₪</span></div>`});
+  const groups={}, order=[]; let total=0;
+  nights.forEach(d=>{const h=HOLIDAY_PRICES[iso(d)], w=d.getDay();
+    const label=h?h.label:PRICE_LABELS[w<4?"mid":w], p=h?h.p:PRICES[w], k=label+"|"+p; total+=p;
+    if(!groups[k]){groups[k]={n:0,p,label};order.push(k)} groups[k].n++;});
+  const lines=order.map(k=>{const g=groups[k];
+    return `<div class="pl"><span>${g.label} · ${g.n===1?"לילה אחד":g.n+" לילות"} × ${g.p.toLocaleString("he-IL")} ₪</span><span>${(g.n*g.p).toLocaleString("he-IL")} ₪</span></div>`});
   document.getElementById("sumPrice").innerHTML=lines.join("")+`<div class="pl total"><span>סה״כ</span><span>${total.toLocaleString("he-IL")} ₪</span></div>`;
   box.classList.add("show");
   box.dataset.msg=`היי! ראינו את הבקתה ורצינו להזמין ${nights.length===1?"לילה אחד":nights.length+" לילות"}, מ-${fmt(nights[0])} עד ${fmt(checkout)} (סה״כ ${total.toLocaleString("he-IL")} ₪) 🙂`;
