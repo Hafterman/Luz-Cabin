@@ -215,7 +215,7 @@ function totals(){const s=selected(); $("total").textContent=`נבחרו ${s.len
 
 async function call(body){
   const res=await fetch("/api/morning",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent($("pw").value)},body:JSON.stringify(body)});
-  const d=await res.json().catch(()=>({error:"תשובה לא תקינה מהשרת"}));
+  const raw=await res.text(); let d; try{d=JSON.parse(raw)}catch{d={error:`תשובה לא תקינה מהשרת (${res.status}): ${raw.slice(0,120)}`}}
   if(!res.ok) throw new Error(d.error||res.status); return d;
 }
 function range(){const ds=bookings.map(b=>b.date).sort(); return {fromDate:ds[0],toDate:ds[ds.length-1]}}
@@ -240,11 +240,16 @@ $("createBtn").onclick=async()=>{
   const envName=$("envTag").textContent||"";
   if(!confirm(`להפיק ${s.length} מסמכים בסך ${sum}?\n${envName}\n\nמסמכים במורנינג האמיתי אי אפשר למחוק, רק לבטל במסמך זיכוי.`)) return;
   $("createBtn").disabled=true; $("actMsg").className="msg"; $("actMsg").textContent="מפיק מסמכים…";
-  try{ const pt=$("payType").value; const d=await call({action:"create",...range(),bookings:s.map(b=>({...b,paymentType:pt}))}); showEnv(d.env);
-    d.results.filter(r=>r.status=="ok"||r.status=="skipped").forEach(r=>existing.add(r.code));
-    render(d.results); const ok=d.results.filter(r=>r.status=="ok").length, bad=d.results.filter(r=>r.status=="error").length;
-    $("actMsg").className=bad?"msg bad":"msg ok"; $("actMsg").textContent=`הופקו ${ok} מסמכים${bad?`, ${bad} נכשלו (מסומנים בטבלה)`:""}.`;
-  }catch(err){ $("actMsg").className="msg bad"; $("actMsg").textContent=err.message; totals() }
+  const pt=$("payType").value, all=[]; let ok=0, bad=0;
+  for(let i=0;i<s.length;i++){
+    const b=s[i]; $("actMsg").textContent=`מפיק ${i+1} מתוך ${s.length}…`;
+    try{ const d=await call({action:"create",fromDate:b.date,toDate:b.date,bookings:[{...b,paymentType:pt}]}); showEnv(d.env);
+      for(const r of d.results){ all.push(r); if(r.status=="ok"||r.status=="skipped") existing.add(r.code); if(r.status=="ok") ok++; if(r.status=="error") bad++; }
+    }catch(err){ all.push({code:b.code,status:"error",message:err.message}); bad++; }
+    render(all);
+  }
+  $("actMsg").className=bad?"msg bad":"msg ok"; $("actMsg").textContent=`הופקו ${ok} מסמכים${bad?`, ${bad} נכשלו (מסומנים באדום בטבלה). אפשר ללחוץ שוב "בדיקה מול מורנינג" ולנסות רק אותם.`:"."}`;
+  totals();
 };
 </script>
 </body>
