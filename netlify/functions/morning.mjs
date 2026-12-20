@@ -9,20 +9,26 @@ const BASES = {
   production: "https://api.greeninvoice.co.il/api/v1",
   sandbox: "https://sandbox.d.greeninvoice.co.il/api/v1",
 };
+// מאז עדכון ה-API של 2026, הטוקן מונפק בשירות זהות נפרד (OAuth client credentials)
+const TOKEN_URLS = {
+  production: "https://api.morning.co/idp/v1/oauth/token",
+  sandbox: "https://api.sandbox.morning.dev/idp/v1/oauth/token",
+};
 const env = () => (process.env.MORNING_ENV === "production" ? "production" : "sandbox");
 const base = () => BASES[env()];
 const RECEIPT = 400;          // קבלה (עוסק פטור)
 const TAX_INVOICE_RECEIPT = 320; // חשבונית מס / קבלה (עוסק מורשה)
 
 async function token() {
-  const res = await fetch(`${base()}/account/token`, {
+  const res = await fetch(TOKEN_URLS[env()], {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id: process.env.MORNING_API_ID, secret: process.env.MORNING_API_SECRET, grant_type: "client_credentials" }),
+    body: JSON.stringify({ grant_type: "client_credentials",
+      client_id: process.env.MORNING_API_ID, client_secret: process.env.MORNING_API_SECRET }),
   });
   const data = await res.json().catch(() => ({}));
   const tk = data.token || data.access_token;
-  if (!res.ok || !tk) throw new Error(`מורנינג סירבה להתחברות (${res.status}): ${data.errorMessage || data.error_description || ""}`);
+  if (!res.ok || !tk) throw new Error(`מורנינג סירבה להתחברות (${res.status}): ${data.error_description || data.error || data.errorMessage || ""}`);
   return tk;
 }
 
