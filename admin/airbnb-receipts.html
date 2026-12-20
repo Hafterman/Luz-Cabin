@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Airbnb ← מורנינג · Luz Cabin</title>
+<title>קבלות למורנינג · Luz Cabin</title>
 <style>
   :root{--ink:#2b2620;--muted:#7a7066;--bg:#f7f3ee;--card:#fff;--line:#e4dbd0;--ok:#2f7a4a;--warn:#a86a12;--bad:#b23b2e;--accent:#3d5a45}
   *{box-sizing:border-box}
@@ -40,8 +40,8 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>הפקת קבלות מ-Airbnb למורנינג</h1>
-  <p class="sub">מעלים את דוח ההכנסות של Airbnb, בודקים את הטבלה, ומאשרים. מסמך אחד לכל הזמנה, על הסכום ש-Airbnb העביר.</p>
+  <h1>הפקת קבלות למורנינג</h1>
+  <p class="sub">מעלים דוח הכנסות — CSV מ-Airbnb או קובץ עסקאות (Excel) מ-Grow — בודקים את הטבלה ומאשרים. מסמך אחד לכל הזמנה.</p>
 
   <div class="card">
     <h2>1. סיסמה</h2>
@@ -49,8 +49,8 @@
   </div>
 
   <div class="card">
-    <h2>2. קובץ CSV מ-Airbnb</h2>
-    <input type="file" id="file" accept=".csv,text/csv">
+    <h2>2. קובץ הכנסות (Airbnb CSV או Grow Excel)</h2>
+    <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv">
     <div class="msg" id="fileMsg"></div>
     <div id="mapBox" class="hide" style="margin-top:14px">
       <small>זיהיתי את העמודות אוטומטית. אם משהו לא נכון, אפשר לתקן כאן:</small>
@@ -85,6 +85,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const FIELDS = {
   date:   {label:"תאריך התשלום", names:["date","תאריך"]},
@@ -97,7 +98,7 @@ const FIELDS = {
   listing:{label:"נכס", names:["listing","נכס","מודעה"]},
   gross:  {label:"ברוטו (להתאמה)", names:["gross earnings","רווחים ברוטו","ברוטו"]},
 };
-let header=[], data=[], bookings=[], existing=new Set(), manual=[], maybe={}, murshe_from_date="2027-01-01", checked=false;
+let mode="airbnb", header=[], data=[], bookings=[], existing=new Set(), manual=[], maybe={}, murshe_from_date="2027-01-01", checked=false;
 
 const $=id=>document.getElementById(id);
 const nis=n=>n.toLocaleString("he-IL",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₪";
@@ -158,7 +159,30 @@ function detectFmt(){ // לפי כל העמודה: אם יש ערך ראשון �
 }
 const num=s=>{const v=parseFloat(String(s||"").replace(/[^\d.\-]/g,"")); return isNaN(v)?0:v};
 
+// Grow: קובץ "עסקאות" — חיובים, זיכויים והחזרים. מאוחדים לפי אורח+תיאור; רק מה שעוד אין לו מסמך ב-Grow
+function buildGrow(){
+  const H=h=>header.findIndex(x=>String(x).trim()===h);
+  const c={date:H("תאריך חיוב"),guest:H("שם"),method:H("אמצעי תשלום"),status:H("סטטוס"),amount:H("שולם"),ref:H("אסמכתא"),desc:H("תיאור עסקה"),inv:H("האם הופקה חשבונית"),card:H("כרטיס לקוח")};
+  const from=$("fromD").value, to=$("toD").value, groups={}; let hadDoc=0;
+  for(const r of data){
+    const date=toISO(String(r[c.date]||""),"dmy"); if(!date) continue;
+    const key=norm(r[c.guest])+"|"+norm(r[c.desc]); const amt=num(r[c.amount]);
+    const g=groups[key]||(groups[key]={guest:String(r[c.guest]||"").trim(),desc:String(r[c.desc]||"").trim(),amount:0,rows:[],source:"Grow"});
+    g.amount=Math.round((g.amount+amt)*100)/100; g.rows.push(r);
+    if(amt>0 && !g.code){ g.code=String(r[c.ref]||"").trim(); g.date=date; const m=String(r[c.method]||"");
+      g.paymentType=/bit|ביט|paybox/i.test(m)?10:3; g.card=String(r[c.card]||"").replace(/\D/g,"").slice(-4); g.methodName=m; }
+    if(c.inv>=0 && r[c.inv] && !/לא הופקה/.test(String(r[c.inv]))) g.hasDoc=true;
+  }
+  bookings=Object.values(groups).filter(g=>{ if(g.hasDoc){hadDoc++;return false} return g.amount>0 && g.code && g.date; })
+    .filter(b=>(!from||b.date>=from)&&(!to||b.date<=to))
+    .map(b=>({...b,start:"",nights:"",on:true})).sort((a,b)=>a.date.localeCompare(b.date));
+  const refunded=Object.values(groups).filter(g=>!g.hasDoc&&g.amount<=0).length;
+  $("fileMsg").className="msg ok"; $("fileMsg").textContent=`קובץ Grow: ${bookings.length} תשלומים בלי קבלה.${refunded?` ${refunded} בוטלו והוחזרו במלואם (לא צריך קבלה).`:""}${hadDoc?` ${hadDoc} כבר עם מסמך ב-Grow.`:""}`;
+  checked=false; existing=new Set(); $("createBtn").disabled=true; $("envTag").innerHTML="";
+  render(); $("tableCard").classList.remove("hide");
+}
 function build(){
+  if(mode==="grow") return buildGrow();
   const fmt=$("dateFmt").value, lst=$("listingSel").value, from=$("fromD").value, to=$("toD").value, c={}; for(const k in FIELDS) c[k]=col(k);
   if(c.code<0||c.amount<0||c.date<0){ $("fileMsg").className="msg bad"; $("fileMsg").textContent="חסרות עמודות: תאריך, קוד הזמנה וסכום חובה."; $("tableCard").classList.add("hide"); return }
   bookings=data.map(r=>({
@@ -203,7 +227,7 @@ function render(results){
     else if(maybe[b.code]){const m=maybe[b.code]; st=`<span class="tag err">ייתכן שהופק ידנית: #${m.number||"?"} · ${m.name||""} · ${nis(m.amount)}</span>`}
     const dis=existing.has(b.code)||(r&&r.status!="error");
     return `<tr><td><input type="checkbox" data-i="${i}" ${b.on&&!dis?"checked":""} ${dis?"disabled":""}></td>
-      <td>${b.date.split("-").reverse().join(".")}</td><td>${b.code}</td><td>${b.guest}</td>
+      <td>${b.date.split("-").reverse().join(".")}</td><td>${b.code}</td><td>${b.guest}${b.desc?`<br><small>${b.desc}${b.methodName?` · ${b.methodName}`:""}</small>`:""}</td>
       <td>${b.start?b.start.split("-").reverse().join("."):""}</td><td>${b.nights}</td><td>${nis(b.amount)}</td><td>${docType(b)}</td><td>${st}</td></tr>`;
   }).join("");
   $("rows").querySelectorAll("input").forEach(x=>x.onchange=()=>{bookings[x.dataset.i].on=x.checked; totals()});
@@ -223,8 +247,14 @@ function showEnv(e){$("envTag").innerHTML=e=="production"?'<span class="env prod
 
 $("file").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
-  const rows=parseCSV(await f.text()); header=rows[0]||[]; data=rows.slice(1);
-  buildMap(); build();
+  let rows;
+  if(/\.xlsx?$/i.test(f.name)){ const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}); const ws=wb.Sheets[wb.SheetNames[0]];
+    rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}).map(r=>r.map(x=>String(x))).filter(r=>r.some(x=>x.trim()!=="")); }
+  else rows=parseCSV(await f.text());
+  header=rows[0]||[]; data=rows.slice(1);
+  mode=(header.includes("אסמכתא")&&header.includes("שולם"))?"grow":"airbnb";
+  if(mode==="grow"){ $("map").innerHTML=""; $("listingSel").innerHTML=""; $("mapBox").classList.remove("hide"); build(); }
+  else { buildMap(); build(); }
 };
 ["dateFmt","listingSel","fromD","toD"].forEach(id=>$(id).onchange=build);
 $("all").onchange=e=>{bookings.forEach(b=>b.on=e.target.checked); render()};
@@ -243,7 +273,7 @@ $("createBtn").onclick=async()=>{
   const pt=$("payType").value, all=[]; let ok=0, bad=0;
   for(let i=0;i<s.length;i++){
     const b=s[i]; $("actMsg").textContent=`מפיק ${i+1} מתוך ${s.length}…`;
-    try{ const d=await call({action:"create",fromDate:b.date,toDate:b.date,bookings:[{...b,paymentType:pt}]}); showEnv(d.env);
+    try{ const d=await call({action:"create",fromDate:b.date,toDate:b.date,bookings:[{...b,paymentType:b.paymentType||pt}]}); showEnv(d.env);
       for(const r of d.results){ all.push(r); if(r.status=="ok"||r.status=="skipped") existing.add(r.code); if(r.status=="ok") ok++; if(r.status=="error") bad++; }
     }catch(err){ all.push({code:b.code,status:"error",message:err.message}); bad++; }
     render(all);

@@ -1,4 +1,4 @@
-// חיבור בין דוח ההכנסות של Airbnb לבין מורנינג (חשבונית ירוקה).
+// חיבור בין דוחות ההכנסות (Airbnb ו-Grow) לבין מורנינג (חשבונית ירוקה).
 // הפרטים הרגישים נשמרים רק במשתני סביבה ב-Netlify, לא בקוד:
 //   ADMIN_PASSWORD      סיסמה לעמוד הניהול
 //   MORNING_API_ID      מזהה מפתח ה-API של מורנינג
@@ -51,7 +51,7 @@ async function existingDocs(tk, fromDate, toDate) {
     const r = await api(tk, "/documents/search", { fromDate: shift(fromDate, -45), toDate: shift(toDate, 60), page, pageSize: 100 });
     for (const d of r.items || []) {
       const text = `${d.description || ""} ${d.remarks || ""}`;
-      const m = [...text.matchAll(/Airbnb\s+([A-Z0-9]{6,})/g)].map(x => x[1]);
+      const m = [...text.matchAll(/(?:Airbnb|Grow)\s+([A-Z0-9]{6,})/g)].map(x => x[1]);
       m.forEach(c => codes.add(c));
       if (!m.length) docs.push({
         number: d.number, type: d.type, date: d.documentDate || d.date || "",
@@ -70,19 +70,25 @@ const existingCodes = async (tk, f, t) => (await existingDocs(tk, f, t)).codes;
 const todayIL = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
 function documentFor(b) {
   const murshe = b.date >= (process.env.MURSHE_FROM || "2027-01-01");
+  const src = b.source === "Grow" ? "Grow" : "Airbnb";
+  const paid = b.date.split("-").reverse().join(".");
+  const pay = { date: b.date, type: Number(b.paymentType) || 4, price: b.amount, currency: "ILS" };
+  if (pay.type === 3) { pay.dealType = 1; pay.numPayments = 1; if (b.card) pay.cardNum = String(b.card); }
   const doc = {
     type: murshe ? TAX_INVOICE_RECEIPT : RECEIPT,
     date: todayIL(),
     lang: "he",
     currency: "ILS",
-    description: `Airbnb ${b.code}`,
-    remarks: `הזמנת Airbnb ${b.code} · הועבר ב-${b.date.split("-").reverse().join(".")}${b.start ? ` · כניסה ${b.start}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}`,
-    client: { name: b.guest || "אורח Airbnb", add: false },
-    payment: [{ date: b.date, type: Number(b.paymentType) || 4, price: b.amount, currency: "ILS" }],
+    description: `${src} ${b.code}`,
+    remarks: src === "Grow"
+      ? `תשלום ישיר (Grow) ${b.code} · שולם ב-${paid}${b.desc ? ` · ${b.desc}` : ""}`
+      : `הזמנת Airbnb ${b.code} · הועבר ב-${paid}${b.start ? ` · כניסה ${b.start}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}`,
+    client: { name: b.guest || (src === "Grow" ? "אורח" : "אורח Airbnb"), add: false },
+    payment: [pay],
   };
   if (murshe) {
     doc.income = [{
-      description: `לינה ב-Luz Cabin${b.nights ? ` · ${b.nights} לילות` : ""}${b.start ? ` מ-${b.start}` : ""}`,
+      description: `לינה ב-Luz Cabin${b.desc ? ` · ${b.desc}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}${b.start ? ` מ-${b.start}` : ""}`,
       quantity: 1, price: b.amount, currency: "ILS", vatType: 1, // המחיר כולל מע״מ
     }];
   }
