@@ -1,0 +1,112 @@
+// חיבור בין דוח ההכנסות של Airbnb לבין מורנינג (חשבונית ירוקה).
+// הפרטים הרגישים נשמרים רק במשתני סביבה ב-Netlify, לא בקוד:
+//   ADMIN_PASSWORD      סיסמה לעמוד הניהול
+//   MORNING_API_ID      מזהה מפתח ה-API של מורנינג
+//   MORNING_API_SECRET  הסוד של מפתח ה-API
+//   MORNING_ENV         "sandbox" לבדיקות (ברירת מחדל) או "production" להפקה אמיתית
+//   MURSHE_FROM         התאריך שממנו העסק עוסק מורשה, למשל 2027-01-01
+const BASES = {
+  production: "https://api.greeninvoice.co.il/api/v1",
+  sandbox: "https://sandbox.d.greeninvoice.co.il/api/v1",
+};
+const env = () => (process.env.MORNING_ENV === "production" ? "production" : "sandbox");
+const base = () => BASES[env()];
+const RECEIPT = 400;          // קבלה (עוסק פטור)
+const TAX_INVOICE_RECEIPT = 320; // חשבונית מס / קבלה (עוסק מורשה)
+
+async function token() {
+  const res = await fetch(`${base()}/account/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: process.env.MORNING_API_ID, secret: process.env.MORNING_API_SECRET }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.token) throw new Error(`מורנינג סירבה להתחברות (${res.status}): ${data.errorMessage || ""}`);
+  return data.token;
+}
+
+async function api(tk, path, body) {
+  const res = await fetch(`${base()}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${tk}` },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.errorMessage || `שגיאה ${res.status}`);
+  return data;
+}
+
+// קודי הזמנה של Airbnb שכבר יש להם מסמך במורנינג בטווח התאריכים
+async function existingCodes(tk, fromDate, toDate) {
+  const found = new Set();
+  for (let page = 1; page <= 20; page++) {
+    const r = await api(tk, "/documents/search", { fromDate, toDate, page, pageSize: 100 });
+    for (const d of r.items || []) {
+      const text = `${d.description || ""} ${d.remarks || ""}`;
+      for (const m of text.matchAll(/Airbnb\s+([A-Z0-9]{6,})/g)) found.add(m[1]);
+    }
+    if (!r.pages || page >= r.pages) break;
+  }
+  return [...found];
+}
+
+function documentFor(b) {
+  const murshe = b.date >= (process.env.MURSHE_FROM || "2027-01-01");
+  const doc = {
+    type: murshe ? TAX_INVOICE_RECEIPT : RECEIPT,
+    date: b.date,
+    lang: "he",
+    currency: "ILS",
+    description: `Airbnb ${b.code}`,
+    remarks: `הזמנת Airbnb ${b.code}${b.start ? ` · כניסה ${b.start}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}`,
+    client: { name: b.guest || "אורח Airbnb", add: false },
+    payment: [{ date: b.date, type: Number(b.paymentType) || 4, price: b.amount, currency: "ILS" }],
+  };
+  if (murshe) {
+    doc.income = [{
+      description: `לינה ב-Luz Cabin${b.nights ? ` · ${b.nights} לילות` : ""}${b.start ? ` מ-${b.start}` : ""}`,
+      quantity: 1, price: b.amount, currency: "ILS", vatType: 1, // המחיר כולל מע״מ
+    }];
+  }
+  return doc;
+}
+
+export default async (req) => {
+  if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
+  const pass = process.env.ADMIN_PASSWORD;
+  if (!pass || req.headers.get("x-admin-password") !== pass)
+    return Response.json({ error: "סיסמה שגויה" }, { status: 401 });
+  if (!process.env.MORNING_API_ID || !process.env.MORNING_API_SECRET)
+    return Response.json({ error: "חסרים MORNING_API_ID / MORNING_API_SECRET ב-Netlify" }, { status: 500 });
+
+  try {
+    const body = await req.json();
+    const tk = await token();
+    if (body.action === "check") {
+      return Response.json({ env: env(), murshe_from: process.env.MURSHE_FROM || "2027-01-01",
+        existing: await existingCodes(tk, body.fromDate, body.toDate) });
+    }
+    if (body.action === "create") {
+      const done = new Set(await existingCodes(tk, body.fromDate, body.toDate));
+      const results = [];
+      for (const b of body.bookings || []) {
+        if (done.has(b.code)) { results.push({ code: b.code, status: "skipped", message: "כבר קיים מסמך" }); continue; }
+        try {
+          const d = await api(tk, "/documents", documentFor(b));
+          done.add(b.code);
+          results.push({ code: b.code, status: "ok", number: d.number, type: d.type,
+            url: (d.url && (d.url.he || d.url.origin)) || null });
+        } catch (e) {
+          results.push({ code: b.code, status: "error", message: e.message });
+        }
+        await new Promise(r => setTimeout(r, 300));
+      }
+      return Response.json({ env: env(), results });
+    }
+    return Response.json({ error: "פעולה לא מוכרת" }, { status: 400 });
+  } catch (e) {
+    return Response.json({ error: e.message }, { status: 502 });
+  }
+};
+
+export const config = { path: "/api/morning" };
