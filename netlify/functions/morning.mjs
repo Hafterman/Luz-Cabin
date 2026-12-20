@@ -65,15 +65,18 @@ async function existingDocs(tk, fromDate, toDate) {
 }
 const existingCodes = async (tk, f, t) => (await existingDocs(tk, f, t)).codes;
 
+// מורנינג לא מאפשר מסמך בתאריך מוקדם מהמסמך האחרון מאותו סוג, אז המסמך מופק בתאריך של היום,
+// ותאריך התשלום בפועל (ההעברה מ-Airbnb) נשמר בשורת התשלום ובהערות.
+const todayIL = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
 function documentFor(b) {
   const murshe = b.date >= (process.env.MURSHE_FROM || "2027-01-01");
   const doc = {
     type: murshe ? TAX_INVOICE_RECEIPT : RECEIPT,
-    date: b.date,
+    date: todayIL(),
     lang: "he",
     currency: "ILS",
     description: `Airbnb ${b.code}`,
-    remarks: `הזמנת Airbnb ${b.code}${b.start ? ` · כניסה ${b.start}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}`,
+    remarks: `הזמנת Airbnb ${b.code} · הועבר ב-${b.date.split("-").reverse().join(".")}${b.start ? ` · כניסה ${b.start}` : ""}${b.nights ? ` · ${b.nights} לילות` : ""}`,
     client: { name: b.guest || "אורח Airbnb", add: false },
     payment: [{ date: b.date, type: Number(b.paymentType) || 4, price: b.amount, currency: "ILS" }],
   };
