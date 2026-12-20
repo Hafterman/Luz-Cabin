@@ -95,8 +95,9 @@ const FIELDS = {
   nights: {label:"לילות", names:["nights","לילות"]},
   amount: {label:"סכום שהועבר", names:["amount","סכום"]},
   listing:{label:"נכס", names:["listing","נכס","מודעה"]},
+  gross:  {label:"ברוטו (להתאמה)", names:["gross earnings","רווחים ברוטו","ברוטו"]},
 };
-let header=[], data=[], bookings=[], existing=new Set(), murshe_from_date="2027-01-01", checked=false;
+let header=[], data=[], bookings=[], existing=new Set(), manual=[], maybe={}, murshe_from_date="2027-01-01", checked=false;
 
 const $=id=>document.getElementById(id);
 const nis=n=>n.toLocaleString("he-IL",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₪";
@@ -164,18 +165,32 @@ function build(){
     date:toISO(r[c.date],fmt), type:c.type>=0?r[c.type]:"", code:(r[c.code]||"").trim(),
     guest:c.guest>=0?(r[c.guest]||"").trim():"", start:c.start>=0?toISO(r[c.start],fmt):"",
     nights:c.nights>=0?num(r[c.nights])||"":"", amount:Math.round(num(r[c.amount])*100)/100,
-    listing:c.listing>=0?(r[c.listing]||"").trim():"",
+    listing:c.listing>=0?(r[c.listing]||"").trim():"", gross:c.gross>=0?num(r[c.gross]):0,
   })).filter(b=>b.code && b.amount && b.date && !/payout|תשלום/i.test(b.type))
      .filter(b=>!lst || b.listing==lst)
      .filter(b=>(!from || b.date>=from) && (!to || b.date<=to));
   // הזמנה שמופיעה בכמה שורות (תשלום מפוצל או התאמה/החזר) מאוחדת לשורה אחת עם הסכום נטו
-  const byCode={}; bookings.forEach(b=>{ if(byCode[b.code]) byCode[b.code].amount=Math.round((byCode[b.code].amount+b.amount)*100)/100; else byCode[b.code]={...b,on:true} });
+  const byCode={}; bookings.forEach(b=>{ if(byCode[b.code]){ byCode[b.code].amount=Math.round((byCode[b.code].amount+b.amount)*100)/100; byCode[b.code].gross=Math.round(((byCode[b.code].gross||0)+(b.gross||0))*100)/100; } else byCode[b.code]={...b,on:true} });
   bookings=Object.values(byCode).filter(b=>b.amount>0).sort((a,b)=>a.date.localeCompare(b.date));
   $("fileMsg").className="msg ok"; $("fileMsg").textContent=`נמצאו ${bookings.length} הזמנות בקובץ.`;
   checked=false; existing=new Set(); $("createBtn").disabled=true; $("envTag").innerHTML="";
   render(); $("tableCard").classList.remove("hide");
 }
 
+// התאמה לקבלות שהופקו ידנית: אותו שם אורח, או אותו סכום בטווח של כחודש
+const norm=t=>(t||"").replace(/[^\p{L}\p{N}]/gu,"").toLowerCase();
+const days=(a,b)=>Math.abs((new Date(a)-new Date(b))/864e5);
+function matchManual(){
+  maybe={}; const used=new Set();
+  for(const b of bookings){ if(existing.has(b.code)) continue;
+    const gross=b.gross||0;
+    const hit=manual.find((m,i)=>!used.has(i) && m.status!==2 && (
+      (b.guest && norm(m.name)===norm(b.guest)) ||
+      ((Math.abs(m.amount-b.amount)<1 || (gross && Math.abs(m.amount-gross)<1)) && (!m.date || days(m.date,b.date)<=40))
+    ));
+    if(hit){ used.add(manual.indexOf(hit)); maybe[b.code]=hit; b.on=false; }
+  }
+}
 function docType(b){return b.date>=murshe_from_date?'<span class="tag t">חשבונית מס/קבלה</span>':'<span class="tag r">קבלה</span>'}
 
 function render(results){
@@ -185,6 +200,7 @@ function render(results){
     if(r) st=r.status=="ok"?`<span class="tag ok">הופק${r.number?" #"+r.number:""}</span>${r.url?` <a href="${r.url}" target="_blank" rel="noopener">פתיחה</a>`:""}`
             :r.status=="skipped"?`<span class="tag skip">${r.message}</span>`:`<span class="tag err">${r.message}</span>`;
     else if(existing.has(b.code)) st='<span class="tag skip">כבר קיים במורנינג</span>';
+    else if(maybe[b.code]){const m=maybe[b.code]; st=`<span class="tag err">ייתכן שהופק ידנית: #${m.number||"?"} · ${m.name||""} · ${nis(m.amount)}</span>`}
     const dis=existing.has(b.code)||(r&&r.status!="error");
     return `<tr><td><input type="checkbox" data-i="${i}" ${b.on&&!dis?"checked":""} ${dis?"disabled":""}></td>
       <td>${b.date.split("-").reverse().join(".")}</td><td>${b.code}</td><td>${b.guest}</td>
@@ -215,7 +231,8 @@ $("all").onchange=e=>{bookings.forEach(b=>b.on=e.target.checked); render()};
 $("checkBtn").onclick=async()=>{
   $("actMsg").className="msg"; $("actMsg").textContent="בודק מול מורנינג…";
   try{ const d=await call({action:"check",...range()}); existing=new Set(d.existing); murshe_from_date=d.murshe_from; checked=true; showEnv(d.env);
-    render(); $("actMsg").className="msg ok"; $("actMsg").textContent=`הבדיקה הושלמה. ${d.existing.length?`${d.existing.length} הזמנות כבר מופיעות במורנינג ולא יופקו שוב.`:"אף הזמנה עוד לא מופיעה במורנינג."}`;
+    manual=d.manual||[]; matchManual();
+    render(); $("actMsg").className="msg ok"; $("actMsg").textContent=`הבדיקה הושלמה. ${d.existing.length?`${d.existing.length} הזמנות כבר הופקו בכלי. `:""}${Object.keys(maybe).length?`${Object.keys(maybe).length} הזמנות נראות כאילו כבר יש להן קבלה ידנית — סומנו באדום והוסר מהן הסימון. בדוק אותן לפני הפקה.`:"לא נמצאו קבלות ידניות תואמות."}`;
   }catch(err){ $("actMsg").className="msg bad"; $("actMsg").textContent=err.message }
 };
 $("createBtn").onclick=async()=>{

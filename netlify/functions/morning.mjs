@@ -43,19 +43,27 @@ async function api(tk, path, body) {
   return data;
 }
 
-// קודי הזמנה של Airbnb שכבר יש להם מסמך במורנינג בטווח התאריכים
-async function existingCodes(tk, fromDate, toDate) {
-  const found = new Set();
-  for (let page = 1; page <= 20; page++) {
-    const r = await api(tk, "/documents/search", { fromDate, toDate, page, pageSize: 100 });
+// מסמכים שכבר קיימים במורנינג בטווח התאריכים (מורחב, כי קבלה ידנית יכולה להיות בתאריך אחר)
+const shift = (d, days) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + days); return x.toISOString().slice(0, 10); };
+async function existingDocs(tk, fromDate, toDate) {
+  const codes = new Set(), docs = [];
+  for (let page = 1; page <= 30; page++) {
+    const r = await api(tk, "/documents/search", { fromDate: shift(fromDate, -45), toDate: shift(toDate, 60), page, pageSize: 100 });
     for (const d of r.items || []) {
       const text = `${d.description || ""} ${d.remarks || ""}`;
-      for (const m of text.matchAll(/Airbnb\s+([A-Z0-9]{6,})/g)) found.add(m[1]);
+      const m = [...text.matchAll(/Airbnb\s+([A-Z0-9]{6,})/g)].map(x => x[1]);
+      m.forEach(c => codes.add(c));
+      if (!m.length) docs.push({
+        number: d.number, type: d.type, date: d.documentDate || d.date || "",
+        name: (d.client && d.client.name) || "", amount: Number(d.amount ?? d.total ?? 0),
+        status: d.status,
+      });
     }
     if (!r.pages || page >= r.pages) break;
   }
-  return [...found];
+  return { codes: [...codes], docs };
 }
+const existingCodes = async (tk, f, t) => (await existingDocs(tk, f, t)).codes;
 
 function documentFor(b) {
   const murshe = b.date >= (process.env.MURSHE_FROM || "2027-01-01");
@@ -90,8 +98,9 @@ export default async (req) => {
     const body = await req.json();
     const tk = await token();
     if (body.action === "check") {
+      const ex = await existingDocs(tk, body.fromDate, body.toDate);
       return Response.json({ env: env(), murshe_from: process.env.MURSHE_FROM || "2027-01-01",
-        existing: await existingCodes(tk, body.fromDate, body.toDate) });
+        existing: ex.codes, manual: ex.docs });
     }
     if (body.action === "create") {
       const done = new Set(await existingCodes(tk, body.fromDate, body.toDate));
