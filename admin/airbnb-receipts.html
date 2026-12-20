@@ -15,7 +15,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
   .card h2{font-size:1.05rem;margin:0 0 10px}
   label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
-  input[type=password],input[type=file],select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;width:100%}
+  input[type=password],input[type=file],input[type=date],select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;width:100%}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--accent);color:#fff}
   button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
@@ -58,6 +58,9 @@
       <div class="grid" style="margin-top:10px">
         <div><label>פורמט תאריך בקובץ</label>
           <select id="dateFmt"><option value="auto">אוטומטי</option><option value="mdy">חודש/יום/שנה</option><option value="dmy">יום/חודש/שנה</option><option value="ymd">שנה-חודש-יום</option></select></div>
+        <div><label>רק הנכס</label><select id="listingSel"></select></div>
+        <div><label>מתאריך תשלום</label><input type="date" id="fromD"></div>
+        <div><label>עד תאריך תשלום</label><input type="date" id="toD"></div>
         <div><label>אמצעי תשלום במסמך</label>
           <select id="payType"><option value="4">העברה בנקאית</option><option value="11">אחר</option></select></div>
       </div>
@@ -91,6 +94,7 @@ const FIELDS = {
   start:  {label:"תאריך כניסה", names:["start date","תאריך התחלה","תאריך כניסה"]},
   nights: {label:"לילות", names:["nights","לילות"]},
   amount: {label:"סכום שהועבר", names:["amount","סכום"]},
+  listing:{label:"נכס", names:["listing","נכס","מודעה"]},
 };
 let header=[], data=[], bookings=[], existing=new Set(), murshe_from_date="2027-01-01", checked=false;
 
@@ -123,10 +127,19 @@ function buildMap(){
     box.insertAdjacentHTML("beforeend",`<div><label>${f.label}</label><select data-k="${k}">${opts}</select></div>`);
     box.querySelector(`[data-k="${k}"]`).value=guessCol(f.names);
   }
-  box.querySelectorAll("select").forEach(s=>s.onchange=build);
+  box.querySelectorAll("select").forEach(s=>s.onchange=()=>{fillListings();build()});
+  fillListings();
   $("mapBox").classList.remove("hide");
 }
 
+function fillListings(){
+  const i=col("listing"), cnt={};
+  if(i>=0) data.forEach(r=>{const v=(r[i]||"").trim(); if(v) cnt[v]=(cnt[v]||0)+1});
+  const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  const pick=names.find(n=>/luz/i.test(n))||names[0]||"";
+  $("listingSel").innerHTML='<option value="">כל הנכסים</option>'+names.map(n=>`<option>${n}</option>`).join("");
+  $("listingSel").value=pick;
+}
 function col(k){return +document.querySelector(`#map [data-k="${k}"]`).value}
 
 function toISO(s,fmt){
@@ -145,13 +158,16 @@ function detectFmt(){ // לפי כל העמודה: אם יש ערך ראשון �
 const num=s=>{const v=parseFloat(String(s||"").replace(/[^\d.\-]/g,"")); return isNaN(v)?0:v};
 
 function build(){
-  const fmt=$("dateFmt").value, c={}; for(const k in FIELDS) c[k]=col(k);
+  const fmt=$("dateFmt").value, lst=$("listingSel").value, from=$("fromD").value, to=$("toD").value, c={}; for(const k in FIELDS) c[k]=col(k);
   if(c.code<0||c.amount<0||c.date<0){ $("fileMsg").className="msg bad"; $("fileMsg").textContent="חסרות עמודות: תאריך, קוד הזמנה וסכום חובה."; $("tableCard").classList.add("hide"); return }
   bookings=data.map(r=>({
     date:toISO(r[c.date],fmt), type:c.type>=0?r[c.type]:"", code:(r[c.code]||"").trim(),
     guest:c.guest>=0?(r[c.guest]||"").trim():"", start:c.start>=0?toISO(r[c.start],fmt):"",
     nights:c.nights>=0?num(r[c.nights])||"":"", amount:Math.round(num(r[c.amount])*100)/100,
-  })).filter(b=>b.code && b.amount && b.date && !/payout|תשלום/i.test(b.type));
+    listing:c.listing>=0?(r[c.listing]||"").trim():"",
+  })).filter(b=>b.code && b.amount && b.date && !/payout|תשלום/i.test(b.type))
+     .filter(b=>!lst || b.listing==lst)
+     .filter(b=>(!from || b.date>=from) && (!to || b.date<=to));
   // הזמנה שמופיעה בכמה שורות (תשלום מפוצל או התאמה/החזר) מאוחדת לשורה אחת עם הסכום נטו
   const byCode={}; bookings.forEach(b=>{ if(byCode[b.code]) byCode[b.code].amount=Math.round((byCode[b.code].amount+b.amount)*100)/100; else byCode[b.code]={...b,on:true} });
   bookings=Object.values(byCode).filter(b=>b.amount>0).sort((a,b)=>a.date.localeCompare(b.date));
@@ -194,7 +210,7 @@ $("file").onchange=async e=>{
   const rows=parseCSV(await f.text()); header=rows[0]||[]; data=rows.slice(1);
   buildMap(); build();
 };
-$("dateFmt").onchange=build;
+["dateFmt","listingSel","fromD","toD"].forEach(id=>$(id).onchange=build);
 $("all").onchange=e=>{bookings.forEach(b=>b.on=e.target.checked); render()};
 $("checkBtn").onclick=async()=>{
   $("actMsg").className="msg"; $("actMsg").textContent="בודק מול מורנינג…";
