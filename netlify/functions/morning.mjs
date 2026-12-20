@@ -74,6 +74,7 @@ function documentFor(b) {
   const paid = b.date.split("-").reverse().join(".");
   const pay = { date: b.date, type: Number(b.paymentType) || 4, price: b.amount, currency: "ILS" };
   if (pay.type === 3) { pay.dealType = 1; pay.numPayments = 1; if (b.card) pay.cardNum = String(b.card); }
+  if (pay.type === 10) pay.appType = Number(b.appType) || 1; // אפליקציית תשלום: 1 = ביט
   const doc = {
     type: murshe ? TAX_INVOICE_RECEIPT : RECEIPT,
     date: todayIL(),
