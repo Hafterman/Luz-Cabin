@@ -18,11 +18,12 @@ async function token() {
   const res = await fetch(`${base()}/account/token`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id: process.env.MORNING_API_ID, secret: process.env.MORNING_API_SECRET }),
+    body: JSON.stringify({ id: process.env.MORNING_API_ID, secret: process.env.MORNING_API_SECRET, grant_type: "client_credentials" }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.token) throw new Error(`מורנינג סירבה להתחברות (${res.status}): ${data.errorMessage || ""}`);
-  return data.token;
+  const tk = data.token || data.access_token;
+  if (!res.ok || !tk) throw new Error(`מורנינג סירבה להתחברות (${res.status}): ${data.errorMessage || data.error_description || ""}`);
+  return tk;
 }
 
 async function api(tk, path, body) {
