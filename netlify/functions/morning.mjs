@@ -89,7 +89,9 @@ function documentFor(b) {
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
   const pass = process.env.ADMIN_PASSWORD;
-  if (!pass || req.headers.get("x-admin-password") !== pass)
+  let given = req.headers.get("x-admin-password") || "";
+  try { given = decodeURIComponent(given); } catch {}
+  if (!pass || given !== pass)
     return Response.json({ error: "סיסמה שגויה" }, { status: 401 });
   if (!process.env.MORNING_API_ID || !process.env.MORNING_API_SECRET)
     return Response.json({ error: "חסרים MORNING_API_ID / MORNING_API_SECRET ב-Netlify" }, { status: 500 });
